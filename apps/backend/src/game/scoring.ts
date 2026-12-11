@@ -1,7 +1,9 @@
 import {
   OPTIONS_MAX,
   distanceKm,
+  mapPinCorrect,
   mapPinShare,
+  sliderCorrect,
   sliderShare,
   parsePin,
   PointsMode,
@@ -29,7 +31,7 @@ export function basePointsFor(mode: PointsMode): number {
  * Le sondage (`poll`) n'a pas de bonne réponse → toujours `false` (0 point).
  */
 export function gradeAnswer(question: SnapshotQuestion, answer: AnswerValue): boolean {
-  return creditFor(question, answer) === 1;
+  return creditFor(question, answer) === 1 || inCorrectRange(question, answer);
 }
 
 /**
@@ -150,6 +152,25 @@ export function creditFor(question: SnapshotQuestion, answer: AnswerValue): numb
   }
 }
 
+/** Slider and map pin: an answer inside the correct range is right, whatever its points. */
+export function inCorrectRange(question: SnapshotQuestion, answer: AnswerValue): boolean {
+  if (question.type === QuestionType.Slider) {
+    return (
+      typeof answer === 'number' &&
+      Number.isFinite(answer) &&
+      question.numericValue !== null &&
+      !!question.slider &&
+      sliderCorrect(answer, question.numericValue, question.slider)
+    );
+  }
+  if (question.type === QuestionType.MapPin) {
+    const pin = parsePin(answer);
+    const target = pinTarget(question);
+    return !!pin && !!target && mapPinCorrect(distanceKm(pin, target));
+  }
+  return false;
+}
+
 /**
  * The type whose rules score a question: an image choice is a single choice, or a
  * multiple one when several pictures may be right — same credit, same scoring.
@@ -258,7 +279,7 @@ export interface ScoreInput {
 export function scoreAnswer(input: ScoreInput): ScoreResult {
   const { question, answer, tMs, prevStreak, isLate = false, hintPenaltyPct = 0 } = input;
   const credit = isLate ? 0 : creditFor(question, answer);
-  const correct = credit === 1;
+  const correct = !isLate && (credit === 1 || inCorrectRange(question, answer));
 
   const unscored = question.type === QuestionType.Poll || question.basePoints === 0;
   if (unscored) {
@@ -295,9 +316,9 @@ export function scoreAnswer(input: ScoreInput): ScoreResult {
   const newStreak = prevStreak + 1;
   return {
     correct: true,
-    points: timed + streakBonus(newStreak),
+    points: Math.round(timed * credit) + streakBonus(newStreak),
     newStreak,
     credit,
-    ...lost(1),
+    ...lost(credit),
   };
 }

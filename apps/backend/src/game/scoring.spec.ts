@@ -510,13 +510,21 @@ describe('map pin', () => {
     expect(r).toMatchObject({ correct: true, points: 1000 + streakBonus(3), newStreak: 3 });
   });
 
-  it('gives exp(-d / 1500 km) of the points off the target, streak untouched', () => {
+  it('gives exp(-d / 1500 km) of the points within 500 km: correct, streak grows', () => {
     // Paris: 402 km from CERN.
     const answer = '48.85660,2.35220';
     const share = Math.exp(-distanceKm(CERN, { lat: 48.8566, lon: 2.3522 }) / 1500);
     const r = scoreAnswer({ question: pinQ(), answer, tMs: 0, prevStreak: 2 });
+    expect(Math.round(1000 * share)).toBe(765);
+    expect(r).toMatchObject({ correct: true, points: 765 + streakBonus(3), newStreak: 3 });
+  });
+
+  it('is not correct beyond 500 km: partial points, streak untouched', () => {
+    // Berlin: about 880 km from CERN.
+    const answer = '52.52000,13.40500';
+    const share = Math.exp(-distanceKm(CERN, { lat: 52.52, lon: 13.405 }) / 1500);
+    const r = scoreAnswer({ question: pinQ(), answer, tMs: 0, prevStreak: 2 });
     expect(r.points).toBe(Math.round(1000 * share));
-    expect(r.points).toBe(765);
     expect(r).toMatchObject({ correct: false, newStreak: 2 });
   });
 
@@ -538,11 +546,18 @@ describe('slider', () => {
     expect(r).toMatchObject({ correct: true, points: 1000 + streakBonus(3), newStreak: 3 });
   });
 
-  it('gives exp(-d / (0.1 * range)) of the points off the target, streak untouched', () => {
+  it('is correct within 10% of the range: exp(-d / (0.1 * range)) of the points, streak grows', () => {
     // 20 off on a range of 200: 1/e of the points, at any speed.
     const r = scoreAnswer({ question: sliderQ(), answer: 140, tMs: 19_000, prevStreak: 2 });
-    expect(r.points).toBe(Math.round(1000 * Math.exp(-1)));
-    expect(r.points).toBe(368);
+    expect(r).toMatchObject({ correct: true, points: 368 + streakBonus(3), newStreak: 3 });
+    expect(scoreAnswer({ question: sliderQ(), answer: 100, tMs: 0, prevStreak: 0 }).correct).toBe(
+      true,
+    );
+  });
+
+  it('is not correct beyond 10% of the range: partial points, streak untouched', () => {
+    const r = scoreAnswer({ question: sliderQ(), answer: 141, tMs: 0, prevStreak: 2 });
+    expect(r.points).toBe(Math.round(1000 * Math.exp(-21 / 20)));
     expect(r).toMatchObject({ correct: false, newStreak: 2 });
     expect(scoreAnswer({ question: sliderQ(), answer: 70, tMs: 0, prevStreak: 0 }).points).toBe(
       Math.round(1000 * Math.exp(-2.5)),

@@ -481,8 +481,8 @@
     "image_choice": "One right picture — pick it.",
     "image_choice_multi": "Several right pictures — tick them all, then submit. All or nothing.",
     "image_choice_multi_partial": "Several right pictures — each right tick counts, each wrong one cancels one.",
-    "map_pin": "Drop a pin on the map — the closer, the more points.",
-    "slider": "Pick a number on the slider or type it — the closer, the more points."
+    "map_pin": "Drop a pin on the map — the closer, the more points. Within 500 km counts as correct.",
+    "slider": "Pick a number on the slider or type it — the closer, the more points. Within 10% of the range counts as correct."
   },
   "preview": {
     "note": "Read-only preview of what a participant sees right now.",

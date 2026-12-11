@@ -4,6 +4,9 @@ export const EARTH_RADIUS_KM = 6371;
 /** Distance at which a pin keeps 1/e of the points. */
 export const MAP_PIN_SCALE_KM = 1500;
 
+/** Distance from the target within which a pin still counts as correct. */
+export const MAP_PIN_CORRECT_KM = 500;
+
 export interface LatLon {
   lat: number;
   lon: number;
@@ -23,6 +26,11 @@ export function distanceKm(a: LatLon, b: LatLon): number {
 /** Share of the points a pin earns at this distance: `exp(-d / 1500 km)`. */
 export function mapPinShare(km: number): number {
   return Math.exp(-km / MAP_PIN_SCALE_KM);
+}
+
+/** Whether a pin is close enough to the target to count as correct. */
+export function mapPinCorrect(km: number): boolean {
+  return km <= MAP_PIN_CORRECT_KM;
 }
 
 /** A pin as it is sent as an answer: `"lat,lon"`. */

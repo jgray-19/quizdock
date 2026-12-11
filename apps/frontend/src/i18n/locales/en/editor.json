@@ -735,8 +735,8 @@
     "ordering": "The participant sorts the choices into the order set by the positions (#). All or nothing.",
     "poll": "Opinion only: no correct answer, no points; the distribution is shown at the reveal.",
     "image_choice": "The answers are pictures, 2 or 4, each with its colour and shape. One right picture, or several when set; scored like a single or multiple choice.",
-    "map_pin": "Players drop a pin on a map without place names; points fall with the distance to the target.",
-    "slider": "Players pick a number on a slider or type it; points fall with the distance to the target."
+    "map_pin": "Players drop a pin on a map without place names; points fall with the distance to the target; within 500 km is correct.",
+    "slider": "Players pick a number on a slider or type it; points fall with the distance to the target; within 10% of the range is correct."
   },
   "sessions": {
     "running_one": "{{count}} lobby is playing it",
