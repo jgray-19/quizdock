@@ -419,7 +419,10 @@
     "revealDelayAutoValue": "自動（{{seconds}}秒）",
     "timingSummary": "{{time}}秒",
     "mapPinLegend": "目標地点",
-    "mapPinHelp": "地図をクリックして、当ててほしい場所を設定します。"
+    "mapPinHelp": "地図をクリックして、当ててほしい場所を設定します。",
+    "mapPinSearch": "地名、または 緯度, 経度",
+    "mapPinFind": "検索",
+    "mapPinNotFound": "見つかりません。"
   },
   "timeline": {
     "legend": "タイムライン",

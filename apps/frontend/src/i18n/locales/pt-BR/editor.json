@@ -5,6 +5,9 @@
   "questionForm": {
     "mapPinLegend": "Alvo",
     "mapPinHelp": "Clique no mapa para definir o lugar a encontrar.",
+    "mapPinSearch": "Nome do lugar, ou lat, lon",
+    "mapPinFind": "Buscar",
+    "mapPinNotFound": "Não encontrado.",
     "scoring": {
       "map_pin": {
         "standard": "Pela distância"

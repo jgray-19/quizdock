@@ -419,7 +419,10 @@
     "revealDelayAutoValue": "auto ({{seconds}} s)",
     "timingSummary": "{{time}} s",
     "mapPinLegend": "Target",
-    "mapPinHelp": "Click the map to set the place to find."
+    "mapPinHelp": "Click the map to set the place to find.",
+    "mapPinSearch": "Place name, or lat, lon",
+    "mapPinFind": "Find",
+    "mapPinNotFound": "Not found."
   },
   "timeline": {
     "legend": "Timeline",

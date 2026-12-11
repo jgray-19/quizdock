@@ -34,6 +34,9 @@
     "invalidError": "Vigane küsimus.",
     "mapPinLegend": "Sihtkoht",
     "mapPinHelp": "Klõpsa kaardil, et määrata otsitav koht.",
+    "mapPinSearch": "Koha nimi või laius, pikkus",
+    "mapPinFind": "Otsi",
+    "mapPinNotFound": "Ei leitud.",
     "scoring": {
       "map_pin": {
         "standard": "Kauguse järgi"

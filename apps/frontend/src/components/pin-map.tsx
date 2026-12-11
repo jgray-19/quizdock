@@ -2,12 +2,35 @@ import L from 'leaflet';
 import 'leaflet/dist/leaflet.css';
 import { useEffect, useRef } from 'react';
 import type { LatLon } from '@quiz-dock/contracts';
+import { feature } from 'topojson-client';
+import type { GeometryCollection, Topology } from 'topojson-specification';
 import { cn } from '../lib/utils';
 
-/** Tiles without place names: the map must not give the answer away. */
-const TILES = 'https://{s}.basemaps.cartocdn.com/rastertiles/voyager_nolabels/{z}/{x}/{y}{r}.png';
-const ATTRIBUTION = '&copy; OpenStreetMap contributors &copy; CARTO';
+/** Country outlines only: no place names to give the answer away. */
+const SEA = '#cfe3f0';
+const LAND: L.PathOptions = { color: '#ffffff', weight: 1, fillColor: '#d9d4c7', fillOpacity: 1 };
+const ATTRIBUTION = 'Natural Earth';
 const WORLD: L.LatLngTuple = [25, 10];
+
+const NOMINATIM = 'https://nominatim.openstreetmap.org/search';
+const COORDS = /^\s*(-?\d+(?:\.\d+)?)\s*[,;\s]\s*(-?\d+(?:\.\d+)?)\s*$/;
+
+/** `"lat, lon"` as typed, else the first OpenStreetMap match for a place name. */
+export async function findPlace(query: string): Promise<(LatLon & { name: string }) | null> {
+  const m = COORDS.exec(query);
+  if (m) {
+    const lat = Number(m[1]);
+    const lon = Number(m[2]);
+    return Math.abs(lat) <= 90 && Math.abs(lon) <= 180
+      ? { lat, lon, name: `${lat}, ${lon}` }
+      : null;
+  }
+  const url = `${NOMINATIM}?${new URLSearchParams({ q: query, format: 'jsonv2', limit: '1' })}`;
+  const res = await fetch(url, { headers: { Accept: 'application/json' } });
+  if (!res.ok) return null;
+  const [hit] = (await res.json()) as { lat: string; lon: string; display_name: string }[];
+  return hit ? { lat: Number(hit.lat), lon: Number(hit.lon), name: hit.display_name } : null;
+}
 
 export interface MapPinMark extends LatLon {
   label?: string;
@@ -48,8 +71,20 @@ export function PinMap({
   pick.current = onPick;
 
   useEffect(() => {
-    const m = L.map(box.current!, { worldCopyJump: true, zoomControl: true }).setView(WORLD, 1);
-    L.tileLayer(TILES, { attribution: ATTRIBUTION, subdomains: 'abcd', maxZoom: 18 }).addTo(m);
+    const m = L.map(box.current!, {
+      worldCopyJump: true,
+      zoomControl: true,
+      maxZoom: 8,
+    }).setView(WORLD, 1);
+    m.attributionControl.addAttribution(ATTRIBUTION);
+    let alive = true;
+    void import('world-atlas/countries-50m.json').then(({ default: topo }) => {
+      if (!alive) return;
+      const t = topo as unknown as Topology<{ countries: GeometryCollection }>;
+      L.geoJSON(feature(t, t.objects.countries), { style: LAND, interactive: false })
+        .addTo(m)
+        .bringToBack();
+    });
     m.on('click', (e: L.LeafletMouseEvent) => {
       const { lat, lng } = e.latlng.wrap();
       pick.current?.({ lat, lon: lng });
@@ -60,6 +95,7 @@ export function PinMap({
     const resize = new ResizeObserver(() => m.invalidateSize());
     resize.observe(box.current!);
     return () => {
+      alive = false;
       resize.disconnect();
       m.remove();
     };
@@ -79,7 +115,11 @@ export function PinMap({
         L.polyline([at(p), at(target)], { color: '#f59e0b', weight: 1, dashArray: '4 4' }).addTo(g);
       }
     }
-    if (picked) L.marker(at(picked), { icon: PIN_ICON, zIndexOffset: 500 }).addTo(g);
+    if (picked) {
+      L.marker(at(picked), { icon: PIN_ICON, zIndexOffset: 500 }).addTo(g);
+      // A searched target may be off screen; a tapped one never is.
+      if (!map.current!.getBounds().contains(at(picked))) map.current!.setView(at(picked), 5);
+    }
     if (target && pins.length > 0) {
       map.current!.fitBounds(L.latLngBounds([at(target), ...pins.map(at)]), {
         padding: [40, 40],
@@ -90,5 +130,11 @@ export function PinMap({
     }
   }, [picked, target, pins, onPick]);
 
-  return <div ref={box} className={cn('isolate min-h-[12em] w-full rounded-lg', className)} />;
+  return (
+    <div
+      ref={box}
+      className={cn('isolate min-h-[12em] w-full rounded-lg', className)}
+      style={{ background: SEA }}
+    />
+  );
 }

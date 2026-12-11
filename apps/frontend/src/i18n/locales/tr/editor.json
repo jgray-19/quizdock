@@ -417,7 +417,10 @@
     "revealDelayAutoValue": "oto ({{seconds}} sn)",
     "timingSummary": "{{time}} sn",
     "mapPinLegend": "Hedef",
-    "mapPinHelp": "Bulunacak yeri belirlemek için haritaya tıklayın."
+    "mapPinHelp": "Bulunacak yeri belirlemek için haritaya tıklayın.",
+    "mapPinSearch": "Yer adı veya enlem, boylam",
+    "mapPinFind": "Bul",
+    "mapPinNotFound": "Bulunamadı."
   },
   "timeline": {
     "legend": "Zaman çizelgesi",

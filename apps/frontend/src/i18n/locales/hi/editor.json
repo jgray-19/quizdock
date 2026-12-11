@@ -420,7 +420,10 @@
     "revealDelayAutoValue": "ऑटो ({{seconds}} से.)",
     "timingSummary": "{{time}} से.",
     "mapPinLegend": "लक्ष्य",
-    "mapPinHelp": "खोजने वाली जगह तय करने के लिए नक्शे पर क्लिक करें।"
+    "mapPinHelp": "खोजने वाली जगह तय करने के लिए नक्शे पर क्लिक करें।",
+    "mapPinSearch": "स्थान का नाम, या अक्षांश, देशांतर",
+    "mapPinFind": "खोजें",
+    "mapPinNotFound": "नहीं मिला।"
   },
   "timeline": {
     "legend": "टाइमलाइन",

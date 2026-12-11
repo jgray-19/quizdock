@@ -419,7 +419,10 @@
     "revealDelayAutoValue": "auto ({{seconds}} s)",
     "timingSummary": "{{time}} s",
     "mapPinLegend": "Ziel",
-    "mapPinHelp": "Klicke auf die Karte, um den gesuchten Ort zu setzen."
+    "mapPinHelp": "Klicke auf die Karte, um den gesuchten Ort zu setzen.",
+    "mapPinSearch": "Ortsname oder Breite, Länge",
+    "mapPinFind": "Suchen",
+    "mapPinNotFound": "Nicht gefunden."
   },
   "timeline": {
     "legend": "Zeitleiste",

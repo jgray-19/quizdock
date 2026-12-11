@@ -427,7 +427,10 @@
     "revealDelayAutoValue": "auto ({{seconds}} s)",
     "timingSummary": "{{time}} s",
     "mapPinLegend": "Cel",
-    "mapPinHelp": "Kliknij mapę, aby ustawić miejsce do odnalezienia."
+    "mapPinHelp": "Kliknij mapę, aby ustawić miejsce do odnalezienia.",
+    "mapPinSearch": "Nazwa miejsca lub szer., dł.",
+    "mapPinFind": "Szukaj",
+    "mapPinNotFound": "Nie znaleziono."
   },
   "timeline": {
     "legend": "Oś czasu",

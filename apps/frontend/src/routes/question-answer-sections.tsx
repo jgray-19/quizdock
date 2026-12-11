@@ -2,7 +2,7 @@ import { DndContext, closestCenter, useSensors, type DragEndEvent } from '@dnd-k
 import { SortableContext, arrayMove, verticalListSortingStrategy } from '@dnd-kit/sortable';
 import { ACCEPTED_ANSWERS_MAX, OPTIONS_MAX } from '@quiz-dock/contracts';
 import { useStore } from '@tanstack/react-form';
-import { type ReactNode } from 'react';
+import { type ReactNode, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ArrowDown, ArrowUp, EllipsisVertical, Plus, Trash2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
@@ -12,7 +12,7 @@ import { Label } from '@/components/ui/label';
 import { Select } from '@/components/ui/select';
 import { COLOR_BG, OPTION_BG_FALLBACK } from '@/lib/option-style';
 import { SortableRow } from '@/components/sortable-row';
-import { PinMap } from '@/components/pin-map';
+import { PinMap, findPlace } from '@/components/pin-map';
 import { cn } from '@/lib/utils';
 import { FieldMessage } from '@/components/ui/field-message';
 import { type FieldIssue, issuesFor } from '@/lib/question-issues';
@@ -358,18 +358,43 @@ export function MapPinSection({ form, issues }: { form: QuestionFormApi; issues:
   const lat = useStore(form.store, (st) => st.values.mapLat);
   const lon = useStore(form.store, (st) => st.values.mapLon);
   const target = lat == null || lon == null ? null : { lat, lon };
+  const [query, setQuery] = useState('');
+  const [found, setFound] = useState<string | null>(null);
+  const setTarget = (p: { lat: number; lon: number }) => {
+    form.setFieldValue('mapLat', Math.round(p.lat * 1e5) / 1e5);
+    form.setFieldValue('mapLon', Math.round(p.lon * 1e5) / 1e5);
+  };
+  const search = async () => {
+    const hit = await findPlace(query).catch(() => null);
+    setFound(hit ? hit.name : t('questionForm.mapPinNotFound'));
+    if (hit) setTarget(hit);
+  };
   return (
     <fieldset id="qf-mapLat" className="flex flex-col gap-2">
       <legend className={SECTION_LEGEND}>{t('questionForm.mapPinLegend')}</legend>
       <p className="text-muted-foreground text-xs">{t('questionForm.mapPinHelp')}</p>
-      <PinMap
-        picked={target}
-        onPick={(p) => {
-          form.setFieldValue('mapLat', Math.round(p.lat * 1e5) / 1e5);
-          form.setFieldValue('mapLon', Math.round(p.lon * 1e5) / 1e5);
-        }}
-        className="h-72"
-      />
+      <div className="flex gap-2">
+        <Input
+          value={query}
+          onChange={(e) => setQuery(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key !== 'Enter') return;
+            e.preventDefault();
+            if (query.trim()) void search();
+          }}
+          placeholder={t('questionForm.mapPinSearch')}
+        />
+        <Button
+          type="button"
+          variant="outline"
+          disabled={!query.trim()}
+          onClick={() => void search()}
+        >
+          {t('questionForm.mapPinFind')}
+        </Button>
+      </div>
+      {found && <p className="text-muted-foreground text-xs">{found}</p>}
+      <PinMap picked={target} onPick={setTarget} className="h-72" />
       <p className="text-sm tabular-nums">
         {target ? `${target.lat.toFixed(4)}, ${target.lon.toFixed(4)}` : '—'}
       </p>

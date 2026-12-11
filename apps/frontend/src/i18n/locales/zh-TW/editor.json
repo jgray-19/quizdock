@@ -419,7 +419,10 @@
     "revealDelayAutoValue": "自動（{{seconds}} 秒）",
     "timingSummary": "{{time}} 秒",
     "mapPinLegend": "目標",
-    "mapPinHelp": "點擊地圖設定要找的地點。"
+    "mapPinHelp": "點擊地圖設定要找的地點。",
+    "mapPinSearch": "地名，或 緯度, 經度",
+    "mapPinFind": "搜尋",
+    "mapPinNotFound": "找不到。"
   },
   "timeline": {
     "legend": "時間軸",

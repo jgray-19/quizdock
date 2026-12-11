@@ -423,7 +423,10 @@
     "revealDelayAutoValue": "auto ({{seconds}} s)",
     "timingSummary": "{{time}} s",
     "mapPinLegend": "Objetivo",
-    "mapPinHelp": "Haz clic en el mapa para fijar el lugar que hay que encontrar."
+    "mapPinHelp": "Haz clic en el mapa para fijar el lugar que hay que encontrar.",
+    "mapPinSearch": "Nombre del lugar, o lat, lon",
+    "mapPinFind": "Buscar",
+    "mapPinNotFound": "No encontrado."
   },
   "timeline": {
     "legend": "Línea de tiempo",

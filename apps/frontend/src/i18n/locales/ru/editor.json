@@ -427,7 +427,10 @@
     "revealDelayAutoValue": "авто ({{seconds}} с)",
     "timingSummary": "{{time}} с",
     "mapPinLegend": "Цель",
-    "mapPinHelp": "Щёлкните по карте, чтобы задать искомое место."
+    "mapPinHelp": "Щёлкните по карте, чтобы задать искомое место.",
+    "mapPinSearch": "Название места или шир., долг.",
+    "mapPinFind": "Найти",
+    "mapPinNotFound": "Не найдено."
   },
   "timeline": {
     "legend": "Шкала времени",

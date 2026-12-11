@@ -13,7 +13,7 @@ describe('contentSecurityPolicy', () => {
     const policy = contentSecurityPolicy(settingsFrom({ AUTH_MODE: 'none' }));
     expect(directive(policy, 'default-src')).toBe("'self'");
     expect(directive(policy, 'script-src')).toBe("'self' 'wasm-unsafe-eval'");
-    expect(directive(policy, 'connect-src')).toBe("'self'");
+    expect(directive(policy, 'connect-src')).toBe("'self' https://nominatim.openstreetmap.org");
     expect(directive(policy, 'frame-src')).toBe("'none'");
     expect(directive(policy, 'object-src')).toBe("'none'");
   });
@@ -25,7 +25,7 @@ describe('contentSecurityPolicy', () => {
         OIDC_ISSUER: 'https://sso.example.org/realms/quiz-dock',
       }),
     );
-    expect(directive(policy, 'connect-src')).toBe("'self'");
+    expect(directive(policy, 'connect-src')).toBe("'self' https://nominatim.openstreetmap.org");
     expect(directive(policy, 'frame-src')).toBe("'none'");
   });
 
