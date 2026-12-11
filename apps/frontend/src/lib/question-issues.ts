@@ -13,6 +13,9 @@ export function savedQuestionIssues(q: QuizDetailDtoQuestionsItem): QuestionIssu
     numericTolerance: q.numericTolerance == null ? null : Number(q.numericTolerance),
     mapLat: q.mapLat,
     mapLon: q.mapLon,
+    sliderMin: q.sliderMin,
+    sliderMax: q.sliderMax,
+    sliderStep: q.sliderStep,
     options: q.options,
     acceptedAnswers: q.acceptedAnswers,
   });
