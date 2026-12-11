@@ -61,6 +61,7 @@ export type CommunityPreviewDtoQuestionsItem = {
   /** @nullable */
   hint: CommunityPreviewDtoQuestionsItemHint;
   timerAfterMedia: boolean;
+  showLeaderboard: boolean;
   pointsMode: CommunityPreviewDtoQuestionsItemPointsMode;
   scoring: CommunityPreviewDtoQuestionsItemScoring;
   /** @nullable */
@@ -71,6 +72,12 @@ export type CommunityPreviewDtoQuestionsItem = {
   mapLat: number | null;
   /** @nullable */
   mapLon: number | null;
+  /** @nullable */
+  sliderMin: number | null;
+  /** @nullable */
+  sliderMax: number | null;
+  /** @nullable */
+  sliderStep: number | null;
   multiSelect: boolean;
   options: CommunityPreviewDtoQuestionsItemOptionsItem[];
   acceptedAnswers: CommunityPreviewDtoQuestionsItemAcceptedAnswersItem[];

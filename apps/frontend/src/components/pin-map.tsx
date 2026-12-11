@@ -13,23 +13,55 @@ const ATTRIBUTION = 'Natural Earth';
 const WORLD: L.LatLngTuple = [25, 10];
 
 const NOMINATIM = 'https://nominatim.openstreetmap.org/search';
+const SEARCH_LIMIT = 6;
 const COORDS = /^\s*(-?\d+(?:\.\d+)?)\s*[,;\s]\s*(-?\d+(?:\.\d+)?)\s*$/;
 
-/** `"lat, lon"` as typed, else the first OpenStreetMap match for a place name. */
-export async function findPlace(query: string): Promise<(LatLon & { name: string }) | null> {
+export interface Place extends LatLon {
+  name: string;
+}
+
+/** `"lat, lon"` as typed, else up to {@link SEARCH_LIMIT} OpenStreetMap matches for a place name. */
+export async function findPlaces(query: string): Promise<Place[]> {
   const m = COORDS.exec(query);
   if (m) {
     const lat = Number(m[1]);
     const lon = Number(m[2]);
     return Math.abs(lat) <= 90 && Math.abs(lon) <= 180
-      ? { lat, lon, name: `${lat}, ${lon}` }
-      : null;
+      ? [{ lat, lon, name: `${lat}, ${lon}` }]
+      : [];
   }
-  const url = `${NOMINATIM}?${new URLSearchParams({ q: query, format: 'jsonv2', limit: '1' })}`;
-  const res = await fetch(url, { headers: { Accept: 'application/json' } });
-  if (!res.ok) return null;
-  const [hit] = (await res.json()) as { lat: string; lon: string; display_name: string }[];
-  return hit ? { lat: Number(hit.lat), lon: Number(hit.lon), name: hit.display_name } : null;
+  const params = new URLSearchParams({ q: query, format: 'jsonv2', limit: String(SEARCH_LIMIT) });
+  const res = await fetch(`${NOMINATIM}?${params}`, { headers: { Accept: 'application/json' } });
+  if (!res.ok) return [];
+  const hits = (await res.json()) as { lat: string; lon: string; display_name: string }[];
+  return hits.map((h) => ({ lat: Number(h.lat), lon: Number(h.lon), name: h.display_name }));
+}
+
+const ANTARCTICA = '010';
+
+/** Keep a ring continuous across ±180° (Russia, Fiji), else Leaflet draws a bar across the map. */
+function unwrap(ring: number[][]): number[][] {
+  let shift = 0;
+  return ring.map((pt, i) => {
+    if (i > 0) {
+      const step = pt[0]! - ring[i - 1]![0]!;
+      if (step > 180) shift -= 360;
+      else if (step < -180) shift += 360;
+    }
+    return [pt[0]! + shift, pt[1]!];
+  });
+}
+
+/** Country outlines without Antarctica, whose ring reaches the pole where Mercator diverges. */
+function landShapes(t: Topology<{ countries: GeometryCollection }>): GeoJSON.Feature[] {
+  return feature(t, t.objects.countries)
+    .features.filter((f) => f.id !== ANTARCTICA)
+    .map((f) => {
+      const g = f.geometry;
+      if (g.type === 'Polygon') g.coordinates = g.coordinates.map(unwrap);
+      if (g.type === 'MultiPolygon') g.coordinates = g.coordinates.map((p) => p.map(unwrap));
+      return f;
+    });
 }
 
 export interface MapPinMark extends LatLon {
@@ -81,9 +113,7 @@ export function PinMap({
     void import('world-atlas/countries-50m.json').then(({ default: topo }) => {
       if (!alive) return;
       const t = topo as unknown as Topology<{ countries: GeometryCollection }>;
-      L.geoJSON(feature(t, t.objects.countries), { style: LAND, interactive: false })
-        .addTo(m)
-        .bringToBack();
+      L.geoJSON(landShapes(t), { style: LAND, interactive: false }).addTo(m).bringToBack();
     });
     m.on('click', (e: L.LeafletMouseEvent) => {
       const { lat, lng } = e.latlng.wrap();

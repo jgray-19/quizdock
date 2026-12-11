@@ -12,7 +12,7 @@ import { Label } from '@/components/ui/label';
 import { Select } from '@/components/ui/select';
 import { COLOR_BG, OPTION_BG_FALLBACK } from '@/lib/option-style';
 import { SortableRow } from '@/components/sortable-row';
-import { PinMap, findPlace } from '@/components/pin-map';
+import { PinMap, findPlaces, type Place } from '@/components/pin-map';
 import { cn } from '@/lib/utils';
 import { FieldMessage } from '@/components/ui/field-message';
 import { type FieldIssue, issuesFor } from '@/lib/question-issues';
@@ -359,15 +359,15 @@ export function MapPinSection({ form, issues }: { form: QuestionFormApi; issues:
   const lon = useStore(form.store, (st) => st.values.mapLon);
   const target = lat == null || lon == null ? null : { lat, lon };
   const [query, setQuery] = useState('');
-  const [found, setFound] = useState<string | null>(null);
+  const [places, setPlaces] = useState<Place[] | null>(null);
   const setTarget = (p: { lat: number; lon: number }) => {
     form.setFieldValue('mapLat', Math.round(p.lat * 1e5) / 1e5);
     form.setFieldValue('mapLon', Math.round(p.lon * 1e5) / 1e5);
   };
   const search = async () => {
-    const hit = await findPlace(query).catch(() => null);
-    setFound(hit ? hit.name : t('questionForm.mapPinNotFound'));
-    if (hit) setTarget(hit);
+    const hits = await findPlaces(query).catch(() => []);
+    if (hits.length === 1) setTarget(hits[0]!);
+    setPlaces(hits.length === 1 ? null : hits);
   };
   return (
     <fieldset id="qf-mapLat" className="flex flex-col gap-2">
@@ -393,12 +393,87 @@ export function MapPinSection({ form, issues }: { form: QuestionFormApi; issues:
           {t('questionForm.mapPinFind')}
         </Button>
       </div>
-      {found && <p className="text-muted-foreground text-xs">{found}</p>}
+      {places &&
+        (places.length === 0 ? (
+          <p className="text-muted-foreground text-xs">{t('questionForm.mapPinNotFound')}</p>
+        ) : (
+          <ul role="listbox" className="flex flex-col rounded-md border text-sm">
+            {places.map((p) => (
+              <li key={`${p.lat},${p.lon},${p.name}`} role="option" aria-selected={false}>
+                <button
+                  type="button"
+                  className="hover:bg-muted w-full px-3 py-1.5 text-left"
+                  onClick={() => {
+                    setTarget(p);
+                    setPlaces(null);
+                  }}
+                >
+                  {p.name}
+                </button>
+              </li>
+            ))}
+          </ul>
+        ))}
       <PinMap picked={target} onPick={setTarget} className="h-72" />
       <p className="text-sm tabular-nums">
         {target ? `${target.lat.toFixed(4)}, ${target.lon.toFixed(4)}` : '—'}
       </p>
       <FieldMessage issues={issuesFor(issues, 'mapLat')} />
+    </fieldset>
+  );
+}
+
+const SLIDER_FIELDS = [
+  ['sliderMin', 'sliderMinLabel'],
+  ['sliderMax', 'sliderMaxLabel'],
+  ['sliderStep', 'sliderStepLabel'],
+  ['numericValue', 'sliderTargetLabel'],
+] as const;
+
+export function SliderSection({ form, issues }: { form: QuestionFormApi; issues: FieldIssue[] }) {
+  const { t } = useTranslation(['editor', 'common']);
+  const min = useStore(form.store, (st) => st.values.sliderMin);
+  const max = useStore(form.store, (st) => st.values.sliderMax);
+  const step = useStore(form.store, (st) => st.values.sliderStep);
+  const target = useStore(form.store, (st) => st.values.numericValue);
+  const ready = min != null && max != null && step != null && min < max && step > 0;
+  return (
+    <fieldset id="qf-sliderMin" className="flex flex-col gap-2">
+      <legend className={SECTION_LEGEND}>{t('questionForm.sliderLegend')}</legend>
+      <div className="flex flex-wrap gap-4">
+        {SLIDER_FIELDS.map(([name, label]) => (
+          <form.Field key={name} name={name}>
+            {(field) => (
+              <Label id={name === 'numericValue' ? 'qf-numericValue' : undefined}>
+                {t(`questionForm.${label}`)}
+                <Input
+                  type="number"
+                  step="any"
+                  className="w-28"
+                  value={field.state.value ?? ''}
+                  onChange={(e) =>
+                    field.handleChange(e.target.value === '' ? null : Number(e.target.value))
+                  }
+                />
+              </Label>
+            )}
+          </form.Field>
+        ))}
+      </div>
+      {ready ? (
+        <input
+          type="range"
+          aria-label={t('questionForm.sliderTargetLabel')}
+          min={min}
+          max={max}
+          step={step}
+          value={target ?? min}
+          onChange={(e) => form.setFieldValue('numericValue', Number(e.target.value))}
+          className="w-full"
+        />
+      ) : null}
+      <FieldMessage issues={issuesFor(issues, 'sliderMin')} />
+      <FieldMessage issues={issuesFor(issues, 'numericValue')} />
     </fieldset>
   );
 }

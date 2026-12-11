@@ -32,6 +32,7 @@ export const QUESTION_TYPES = [
   'poll',
   'image_choice',
   'map_pin',
+  'slider',
 ] as const;
 /** A type of question by its name (the `QuestionType` enum holds the same values). */
 export type QuestionTypeName = (typeof QUESTION_TYPES)[number];
@@ -101,7 +102,8 @@ export const QUESTION_TYPE_INFO: Record<QuestionTypeName, { timeLimitS: number; 
   ordering: { timeLimitS: 20, icon: 'arrow-down-wide-narrow' },
   poll: { timeLimitS: 20, icon: 'bar-chart-3' },
   image_choice: { timeLimitS: 20, icon: 'layout-grid' },
-  map_pin: { timeLimitS: 30, icon: 'map-pin' },
+  map_pin: { timeLimitS: 20, icon: 'map-pin' },
+  slider: { timeLimitS: 20, icon: 'sliders-horizontal' },
 };
 
 /** The answer time a new question of each type starts from (see {@link QUESTION_TYPE_INFO}). */
@@ -185,6 +187,7 @@ export const SCORING_BY_TYPE: Record<QuestionTypeName, readonly Scoring[]> = {
   // `partial` only with several right pictures.
   image_choice: ['partial'],
   map_pin: [],
+  slider: [],
 };
 
 /** The variants a question offers: an image choice gives partial credit only with several right pictures. */
@@ -253,6 +256,8 @@ export const questionContentSchema = z
     waveformSize: z.enum(WAVEFORM_SIZES).default('M'),
     // Listen first: the timer starts when the media ends (a known duration is needed).
     timerAfterMedia: z.boolean().default(false),
+    // The quiz's standings follow its reveal.
+    showLeaderboard: z.boolean().default(true),
     pointsMode: z.enum(POINTS_MODES).default('standard'),
     // Per-type scoring rule (see `SCORING_BY_TYPE`); `standard` everywhere by default.
     scoring: z.enum(SCORINGS).default('standard'),
@@ -261,6 +266,10 @@ export const questionContentSchema = z
     // map_pin: the target place.
     mapLat: z.number().min(-90).max(90).optional(),
     mapLon: z.number().min(-180).max(180).optional(),
+    // slider: its range and step; the target is `numericValue`.
+    sliderMin: z.number().optional(),
+    sliderMax: z.number().optional(),
+    sliderStep: z.number().positive().optional(),
     // image_choice: several pictures may be right.
     multiSelect: z.boolean().default(false),
     options: z.array(optionInputSchema).max(OPTIONS_MAX).default([]),
@@ -282,8 +291,17 @@ export const questionContentSchema = z
     if (d.type !== 'text_input' && d.acceptedAnswers.length > 0) {
       add({ message: 'question.accepted_answers.not_allowed', path: ['acceptedAnswers'] });
     }
-    if (d.type !== 'numeric' && (d.numericValue != null || d.numericTolerance != null)) {
+    if (d.type !== 'numeric' && d.type !== 'slider' && d.numericValue != null) {
       add({ message: 'question.numeric.not_allowed', path: ['numericValue'] });
+    }
+    if (d.type !== 'numeric' && d.numericTolerance != null) {
+      add({ message: 'question.numeric.not_allowed', path: ['numericTolerance'] });
+    }
+    if (
+      d.type !== 'slider' &&
+      (d.sliderMin != null || d.sliderMax != null || d.sliderStep != null)
+    ) {
+      add({ message: 'question.slider.not_allowed', path: ['sliderMin'] });
     }
     if (d.type !== 'map_pin' && (d.mapLat != null || d.mapLon != null)) {
       add({ message: 'question.map_pin.not_allowed', path: ['mapLat'] });
@@ -332,6 +350,9 @@ export interface QuestionCompletenessInput {
   numericTolerance?: number | null;
   mapLat?: number | null;
   mapLon?: number | null;
+  sliderMin?: number | null;
+  sliderMax?: number | null;
+  sliderStep?: number | null;
   options?: {
     text?: string | null;
     mediaId?: string | null;
@@ -359,10 +380,11 @@ export function questionIssues(q: QuestionCompletenessInput): QuestionIssue[] {
       miss({ code: 'question.options.not_enough', path: ['options'] });
   }
   switch (q.type) {
-    case 'single_choice':
     case 'true_false':
       if (correct !== 1) miss({ code: 'question.options.one_correct', path: ['options'] });
       break;
+    // A single choice may accept several right options: any one of them scores.
+    case 'single_choice':
     case 'multiple_choice':
       if (correct < 1) miss({ code: 'question.options.some_correct', path: ['options'] });
       break;
@@ -384,6 +406,15 @@ export function questionIssues(q: QuestionCompletenessInput): QuestionIssue[] {
         miss({ code: 'question.map_pin.target_required', path: ['mapLat'] });
       }
       break;
+    case 'slider': {
+      const { sliderMin: lo, sliderMax: hi, sliderStep: step, numericValue: target } = q;
+      const range = lo != null && hi != null && step != null && lo < hi && step > 0;
+      if (!range) miss({ code: 'question.slider.range', path: ['sliderMin'] });
+      if (target == null || (range && (target < lo! || target > hi!))) {
+        miss({ code: 'question.slider.target', path: ['numericValue'] });
+      }
+      break;
+    }
     case 'image_choice':
       if (!(IMAGE_CHOICE_OPTION_COUNTS as readonly number[]).includes(options.length)) {
         miss({ code: 'question.image.count', path: ['options'] });

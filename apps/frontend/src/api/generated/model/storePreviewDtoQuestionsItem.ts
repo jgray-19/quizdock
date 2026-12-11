@@ -61,6 +61,7 @@ export type StorePreviewDtoQuestionsItem = {
   /** @nullable */
   hint: StorePreviewDtoQuestionsItemHint;
   timerAfterMedia: boolean;
+  showLeaderboard: boolean;
   pointsMode: StorePreviewDtoQuestionsItemPointsMode;
   scoring: StorePreviewDtoQuestionsItemScoring;
   /** @nullable */
@@ -71,6 +72,12 @@ export type StorePreviewDtoQuestionsItem = {
   mapLat: number | null;
   /** @nullable */
   mapLon: number | null;
+  /** @nullable */
+  sliderMin: number | null;
+  /** @nullable */
+  sliderMax: number | null;
+  /** @nullable */
+  sliderStep: number | null;
   multiSelect: boolean;
   options: StorePreviewDtoQuestionsItemOptionsItem[];
   acceptedAnswers: StorePreviewDtoQuestionsItemAcceptedAnswersItem[];

@@ -10,7 +10,8 @@
     "ordering": "Reorder",
     "poll": "Poll",
     "image_choice": "Image choice",
-    "map_pin": "Map pin"
+    "map_pin": "Map pin",
+    "slider": "Slider"
   },
   "header": {
     "history": "History",
@@ -331,6 +332,9 @@
       },
       "map_pin": {
         "standard": "By distance"
+      },
+      "slider": {
+        "standard": "By distance"
       }
     },
     "scoringHelp": {
@@ -356,6 +360,9 @@
       },
       "map_pin": {
         "standard": "Points fall with the distance: full at the target, about a third at 1500 km. No speed bonus."
+      },
+      "slider": {
+        "standard": "Points fall with the distance: full on the target, about a third at a tenth of the range away. No speed bonus."
       }
     },
     "removeOptionConfirm": {
@@ -367,6 +374,8 @@
     "titleAdd": "New question",
     "stretchedTime": "The media lasts {{media}} s: the question will last {{total}} s (end of the media + the quiz’s {{tail}} s pause).",
     "listenFirstLabel": "Start the timer when the media ends",
+    "showLeaderboardLabel": "Show the leaderboard after this question",
+    "showLeaderboardHint": "Off: the next step follows the answer straight away.",
     "listenFirstHint": "Listen first, then answer: nobody can answer while the audio or video plays, and everyone gets the full time to think afterwards.",
     "listenFirstTime": "The media plays {{media}} s, then the {{time}} s of answering start.",
     "promptImageNotice": "This image in the question’s text would be better in the question’s media: framed on every screen, zoomable on phones, loaded ahead.",
@@ -422,7 +431,12 @@
     "mapPinHelp": "Click the map to set the place to find.",
     "mapPinSearch": "Place name, or lat, lon",
     "mapPinFind": "Find",
-    "mapPinNotFound": "Not found."
+    "mapPinNotFound": "Not found.",
+    "sliderLegend": "Slider",
+    "sliderMinLabel": "Minimum",
+    "sliderMaxLabel": "Maximum",
+    "sliderStepLabel": "Step",
+    "sliderTargetLabel": "Target"
   },
   "timeline": {
     "legend": "Timeline",
@@ -721,7 +735,8 @@
     "ordering": "The participant sorts the choices into the order set by the positions (#). All or nothing.",
     "poll": "Opinion only: no correct answer, no points; the distribution is shown at the reveal.",
     "image_choice": "The answers are pictures, 2 or 4, each with its colour and shape. One right picture, or several when set; scored like a single or multiple choice.",
-    "map_pin": "Players drop a pin on a map without place names; points fall with the distance to the target."
+    "map_pin": "Players drop a pin on a map without place names; points fall with the distance to the target.",
+    "slider": "Players pick a number on a slider or type it; points fall with the distance to the target."
   },
   "sessions": {
     "running_one": "{{count}} lobby is playing it",

@@ -74,6 +74,9 @@ export const GUIDE_FIELDS = {
       'numericTolerance',
       'mapLat',
       'mapLon',
+      'sliderMin',
+      'sliderMax',
+      'sliderStep',
       'options',
       'acceptedAnswers',
     ],
@@ -92,6 +95,7 @@ export const GUIDE_FIELDS = {
       'mediaStyle',
       'hint',
       'timerAfterMedia',
+      'showLeaderboard',
       'multiSelect',
     ],
   },
@@ -124,7 +128,7 @@ export const GUIDE_FIELDS = {
 
 /** What each type asks for, beyond the fields every question shares. */
 const TYPE_RULES: Record<QuestionType, string> = {
-  single_choice: `one correct answer. ${OPTIONS_MIN} to ${OPTIONS_MAX} options, exactly one with \`"isCorrect": true\`.`,
+  single_choice: `the player picks one answer. ${OPTIONS_MIN} to ${OPTIONS_MAX} options, at least one with \`"isCorrect": true\` (any of them scores).`,
   multiple_choice: `several correct answers. ${OPTIONS_MIN} to ${OPTIONS_MAX} options, at least one with \`"isCorrect": true\`.`,
   true_false: `true or false. Exactly 2 options, "True" then "False" written in the quiz's language, exactly one with \`"isCorrect": true\`.`,
   text_input:
@@ -134,6 +138,8 @@ const TYPE_RULES: Record<QuestionType, string> = {
   ordering: `answers to put in order (a puzzle). ${OPTIONS_MIN} to ${OPTIONS_MAX} options, in any display order, each with \`correctOrderIndex\`: its place in the right order, counted from 0, each place used once.`,
   map_pin:
     'players drop a pin on a world map without place names; points fall with the distance (`exp(-km / 1500)`). No `options`; `mapLat`, `mapLon` are the target in degrees.',
+  slider:
+    'the player picks a number on a slider or types it; points fall with the distance (`exp(-|d| / (0.1 × (max − min)))`), no speed bonus. No `options`; `sliderMin`, `sliderMax`, `sliderStep` set the slider, `numericValue` is the target inside it.',
   poll: `a survey, no correct answer and no points. ${OPTIONS_MIN} to ${OPTIONS_MAX} options, none with \`isCorrect\`.`,
 };
 
@@ -202,6 +208,13 @@ export function guideExample(): z.input<typeof quizBundleSchema> {
       prompt: 'Where is CERN?',
       mapLat: 46.2338,
       mapLon: 6.047,
+    },
+    slider: {
+      prompt: 'How long is the LHC, in km?',
+      sliderMin: 0,
+      sliderMax: 100,
+      sliderStep: 0.1,
+      numericValue: 26.7,
     },
     poll: {
       prompt: 'Which planet would you visit?',

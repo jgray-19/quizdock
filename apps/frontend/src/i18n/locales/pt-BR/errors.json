@@ -3,6 +3,11 @@
     "map_pin": {
       "not_allowed": "Só uma pergunta de alfinete no mapa tem um lugar-alvo.",
       "target_required": "Clique no mapa para definir o alvo."
+    },
+    "slider": {
+      "not_allowed": "Só uma pergunta de controle deslizante tem um intervalo.",
+      "range": "Defina um mínimo abaixo do máximo e um passo acima de 0.",
+      "target": "Defina um alvo dentro do intervalo."
     }
   }
 }

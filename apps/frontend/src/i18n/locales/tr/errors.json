@@ -148,6 +148,11 @@
     "map_pin": {
       "not_allowed": "Hedef yeri yalnızca haritada iğne sorusunda olur.",
       "target_required": "Hedefi belirlemek için haritaya tıklayın."
+    },
+    "slider": {
+      "not_allowed": "Aralık yalnızca kaydırıcı sorusunda olur.",
+      "range": "En azı en çoğun altına, adımı 0’ın üstüne ayarla.",
+      "target": "Hedefi aralığın içine ayarla."
     }
   },
   "validation": "Bazı alanlar geçersiz.",

@@ -98,7 +98,8 @@
       "ordering": "Order",
       "poll": "Poll",
       "image_choice": "Pictures",
-      "map_pin": "Map pin"
+      "map_pin": "Map pin",
+      "slider": "Slider"
     },
     "reviewHint": "Show this question again",
     "tabs": {
@@ -480,7 +481,8 @@
     "image_choice": "One right picture — pick it.",
     "image_choice_multi": "Several right pictures — tick them all, then submit. All or nothing.",
     "image_choice_multi_partial": "Several right pictures — each right tick counts, each wrong one cancels one.",
-    "map_pin": "Drop a pin on the map — the closer, the more points."
+    "map_pin": "Drop a pin on the map — the closer, the more points.",
+    "slider": "Pick a number on the slider or type it — the closer, the more points."
   },
   "preview": {
     "note": "Read-only preview of what a participant sees right now.",

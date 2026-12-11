@@ -97,6 +97,16 @@ export function QuestionTimingFields({
           )}
         </form.Field>
       ) : null}
+      <form.Field name="showLeaderboard">
+        {(field) => (
+          <CheckboxField
+            checked={field.state.value}
+            onChange={field.handleChange}
+            label={t('questionForm.showLeaderboardLabel')}
+            hint={t('questionForm.showLeaderboardHint')}
+          />
+        )}
+      </form.Field>
       {clamped ? (
         <p className="text-muted-foreground text-sm" role="note">
           {clamped === 'time'

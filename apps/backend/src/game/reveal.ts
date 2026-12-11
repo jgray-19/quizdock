@@ -46,6 +46,7 @@ export function buildRevealCommon(q: SnapshotQuestion, records: AnswerRecord[]):
         .map((o) => o.id);
       break;
     case QuestionType.Numeric:
+    case QuestionType.Slider:
       if (q.numericValue !== null) common.correctValue = q.numericValue;
       break;
     case QuestionType.TextInput:

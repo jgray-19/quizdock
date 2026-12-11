@@ -500,10 +500,14 @@ export class QuizzesService {
               mediaStyle: q.mediaStyle ?? Prisma.JsonNull,
               hint: q.hint ?? Prisma.JsonNull,
               timerAfterMedia: q.timerAfterMedia,
+              showLeaderboard: q.showLeaderboard,
               numericValue: q.numericValue,
               numericTolerance: q.numericTolerance,
               mapLat: q.mapLat,
               mapLon: q.mapLon,
+              sliderMin: q.sliderMin,
+              sliderMax: q.sliderMax,
+              sliderStep: q.sliderStep,
               multiSelect: q.multiSelect,
               options: {
                 create: q.options.map((o) => ({

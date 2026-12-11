@@ -37,7 +37,27 @@ describe('structure vs completeness (UI system §1.5)', () => {
   it('a draft question saves incomplete: no prompt, no right answer', () => {
     const draft = { prompt: '', type: 'single_choice', options: [opt(), opt()] };
     expect(holds(draft)).toBe(true);
-    expect(codes(draft)).toEqual(['question.prompt.required', 'question.options.one_correct']);
+    expect(codes(draft)).toEqual(['question.prompt.required', 'question.options.some_correct']);
+  });
+
+  it('a single choice may have several right options, but needs one', () => {
+    const q = (a: boolean, b: boolean) => ({
+      prompt: 'Q',
+      type: 'single_choice',
+      options: [opt({ isCorrect: a }), opt({ isCorrect: b })],
+    });
+    expect(codes(q(true, true))).toEqual([]);
+    expect(codes(q(true, false))).toEqual([]);
+    expect(codes(q(false, false))).toEqual(['question.options.some_correct']);
+  });
+
+  it('a true or false keeps exactly one right answer', () => {
+    const q = {
+      prompt: 'Q',
+      type: 'true_false',
+      options: [opt({ isCorrect: true }), opt({ isCorrect: true })],
+    };
+    expect(codes(q)).toEqual(['question.options.one_correct']);
   });
 
   it('a media stands for the prompt', () => {
@@ -87,7 +107,7 @@ describe('questionContentSchema — validation par type (§4)', () => {
     expect(parsed.textTone).toBe('light');
   });
 
-  it('single_choice : 2–6 options, exactement 1 correcte', () => {
+  it('single_choice : 2–6 options, au moins 1 correcte', () => {
     expect(
       ok({
         ...base,
@@ -103,7 +123,7 @@ describe('questionContentSchema — validation par type (§4)', () => {
         type: 'single_choice',
         options: [opt({ isCorrect: true }), opt({ isCorrect: true })],
       }),
-    ).toBe(false); // 2 correctes
+    ).toBe(true); // 2 correctes : l'une ou l'autre rapporte
   });
 
   it('multiple_choice : ≥ 1 correcte', () => {

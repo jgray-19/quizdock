@@ -98,7 +98,8 @@
       "ordering": "Sıralama",
       "poll": "Anket",
       "image_choice": "Görseller",
-      "map_pin": "Haritada iğne"
+      "map_pin": "Haritada iğne",
+      "slider": "Kaydırıcı"
     },
     "reviewHint": "Bu soruyu tekrar göster",
     "tabs": {
@@ -480,7 +481,8 @@
     "image_choice": "Bir doğru resim; onu seçin.",
     "image_choice_multi": "Birkaç doğru resim; hepsini işaretleyin ve gönderin. Ya hep ya hiç.",
     "image_choice_multi_partial": "Birden fazla doğru görsel var; her doğru seçim puan kazandırır, her yanlış seçim bir doğruyu götürür.",
-    "map_pin": "Haritaya bir iğne bırakın — ne kadar yakınsa o kadar çok puan."
+    "map_pin": "Haritaya bir iğne bırakın — ne kadar yakınsa o kadar çok puan.",
+    "slider": "Kaydırıcıda bir sayı seç ya da yaz — ne kadar yakınsa o kadar puan."
   },
   "preview": {
     "note": "Bir katılımcının şu anda gördüklerinin salt okunur önizlemesi.",

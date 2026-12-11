@@ -251,10 +251,14 @@ function questionOut(
     };
   }
   if (q.timerAfterMedia) item.timerAfterMedia = true;
+  if (!q.showLeaderboard) item.showLeaderboard = false;
   if (q.numericValue !== null) item.numericValue = Number(q.numericValue);
   if (q.numericTolerance !== null) item.numericTolerance = Number(q.numericTolerance);
   if (q.mapLat !== null) item.mapLat = q.mapLat;
   if (q.mapLon !== null) item.mapLon = q.mapLon;
+  if (q.sliderMin !== null) item.sliderMin = q.sliderMin;
+  if (q.sliderMax !== null) item.sliderMax = q.sliderMax;
+  if (q.sliderStep !== null) item.sliderStep = q.sliderStep;
   if (q.multiSelect) item.multiSelect = true;
   if (q.options.length > 0) {
     item.options = q.options.map((o) => {
@@ -596,12 +600,16 @@ export function fromBundle(
               }
             : null,
           timerAfterMedia: it.timerAfterMedia,
+          showLeaderboard: it.showLeaderboard,
           pointsMode: it.pointsMode,
           scoring: it.scoring,
           numericValue: it.numericValue,
           numericTolerance: it.numericTolerance,
           mapLat: it.mapLat,
           mapLon: it.mapLon,
+          sliderMin: it.sliderMin,
+          sliderMax: it.sliderMax,
+          sliderStep: it.sliderStep,
           multiSelect: it.multiSelect,
           options: (it.options ?? []).map((o) => ({
             text: o.text ? mdIn(o.text, idFor) : undefined,

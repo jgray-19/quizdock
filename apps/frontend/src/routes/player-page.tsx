@@ -421,6 +421,48 @@ function PlayerView({ pin, session }: { pin: string; session: ReturnType<typeof 
       );
     }
 
+    if (question.type === 'slider' && question.slider) {
+      const { min, max, step } = question.slider;
+      const value = Number(freeValue);
+      const valid = freeValue.trim() !== '' && Number.isFinite(value);
+      return (
+        <form
+          className={cn('flex w-full flex-col gap-3', BACKDROP_PANEL)}
+          onSubmit={(e) => {
+            e.preventDefault();
+            if (valid) submit(value);
+          }}
+        >
+          <input
+            type="range"
+            min={min}
+            max={max}
+            step={step}
+            value={valid ? value : (min + max) / 2}
+            onChange={(e) => setFreeValue(e.target.value)}
+            aria-label={t('player.answerNumberPlaceholder')}
+            className="h-10 w-full"
+          />
+          <div className="text-muted-foreground flex justify-between text-sm tabular-nums">
+            <span>{min}</span>
+            <span>{max}</span>
+          </div>
+          <Input
+            value={freeValue}
+            onChange={(e) => setFreeValue(e.target.value)}
+            type="number"
+            inputMode="decimal"
+            step="any"
+            placeholder={t('player.answerNumberPlaceholder')}
+            className="text-center text-lg"
+          />
+          <Button type="submit" disabled={!valid}>
+            {t('player.submitAnswer')}
+          </Button>
+        </form>
+      );
+    }
+
     // Saisie libre : numérique (nombre) ou texte.
     if (question.type === 'numeric' || question.type === 'text_input') {
       const numeric = question.type === 'numeric';

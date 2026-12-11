@@ -55,7 +55,8 @@ export function isSettled(state: string): boolean {
 
 /**
  * Whether the quiz's standings get a step of their own after question `index` (#198):
- * not after the last question (the podium follows), nor after one that scores nothing.
+ * not after the last question (the podium follows), nor after one that scores nothing,
+ * nor after one whose author turned them off.
  */
 export function standingsFollow(snapshot: QuizSnapshot, index: number): boolean {
   const question = snapshot.questions[index];
@@ -63,7 +64,8 @@ export function standingsFollow(snapshot: QuizSnapshot, index: number): boolean 
     index + 1 < snapshot.questions.length &&
     question !== undefined &&
     question.type !== QuestionType.Poll &&
-    question.basePoints > 0
+    question.basePoints > 0 &&
+    question.showLeaderboard !== false
   );
 }
 

@@ -61,6 +61,7 @@ import {
   AcceptedAnswersSection,
   NumericSection,
   MapPinSection,
+  SliderSection,
   SECTION_LEGEND as LEGEND,
   TextOptionsSection,
 } from './question-answer-sections';
@@ -434,6 +435,7 @@ export function QuestionForm({
       )}
       {type === 'numeric' && <NumericSection form={form} issues={issues} />}
       {type === 'map_pin' && <MapPinSection form={form} issues={issues} />}
+      {type === 'slider' && <SliderSection form={form} issues={issues} />}
 
       <QuestionTimelineSection form={form} mediaTailS={mediaTailS} issues={issuesAt('media')} />
 

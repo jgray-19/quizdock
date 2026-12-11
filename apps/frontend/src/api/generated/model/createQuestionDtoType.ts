@@ -19,4 +19,5 @@ export const CreateQuestionDtoType = {
   poll: 'poll',
   image_choice: 'image_choice',
   map_pin: 'map_pin',
+  slider: 'slider',
 } as const;

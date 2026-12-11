@@ -12,6 +12,7 @@ import { normalizeAnswer, questionIssues } from './dto/question-content.schema';
 export function questionData(dto: QuestionContent) {
   const isNumeric = dto.type === 'numeric';
   const isPin = dto.type === 'map_pin';
+  const isSlider = dto.type === 'slider';
   return {
     type: dto.type,
     prompt: dto.prompt,
@@ -29,14 +30,18 @@ export function questionData(dto: QuestionContent) {
     mediaStyle: dto.mediaStyle ?? Prisma.JsonNull,
     hint: dto.hint ?? Prisma.JsonNull,
     timerAfterMedia: dto.timerAfterMedia,
+    showLeaderboard: dto.showLeaderboard,
     // Un sondage ne rapporte aucun point (technique §4).
     pointsMode: dto.type === 'poll' ? 'none' : dto.pointsMode,
     scoring: dto.scoring,
     // A draft may leave them unset: null, not "unchanged" on an update.
-    numericValue: isNumeric ? (dto.numericValue ?? null) : null,
+    numericValue: isNumeric || isSlider ? (dto.numericValue ?? null) : null,
     numericTolerance: isNumeric ? (dto.numericTolerance ?? null) : null,
     mapLat: isPin ? (dto.mapLat ?? null) : null,
     mapLon: isPin ? (dto.mapLon ?? null) : null,
+    sliderMin: isSlider ? (dto.sliderMin ?? null) : null,
+    sliderMax: isSlider ? (dto.sliderMax ?? null) : null,
+    sliderStep: isSlider ? (dto.sliderStep ?? null) : null,
     multiSelect: dto.type === 'image_choice' && dto.multiSelect,
   };
 }
@@ -103,6 +108,9 @@ export function storedQuestionIssues(q: {
   numericTolerance: Prisma.Decimal | null;
   mapLat: number | null;
   mapLon: number | null;
+  sliderMin: number | null;
+  sliderMax: number | null;
+  sliderStep: number | null;
   options: {
     text: string | null;
     mediaId: string | null;

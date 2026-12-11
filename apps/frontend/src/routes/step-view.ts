@@ -111,6 +111,10 @@ function liveQuestion(
           )
         : undefined,
     multiSelect: q.type === 'image_choice' ? q.multiSelect : undefined,
+    slider:
+      q.type === 'slider' && q.sliderMin != null && q.sliderMax != null && q.sliderStep != null
+        ? { min: q.sliderMin, max: q.sliderMax, step: q.sliderStep }
+        : undefined,
     timeLimitS: q.timeLimitS,
     basePoints: basePointsFor(q.pointsMode),
     scoring: q.scoring as QuestionStartPayload['scoring'],
@@ -166,7 +170,8 @@ function revealOf(
     q.type !== 'ordering' &&
     q.type !== 'numeric' &&
     q.type !== 'text_input' &&
-    q.type !== 'map_pin';
+    q.type !== 'map_pin' &&
+    q.type !== 'slider';
   const reveal: QuestionRevealPayload = {
     distribution: byOption
       ? Object.fromEntries((live.options ?? []).map((o) => [o.id, 0]))
@@ -177,7 +182,7 @@ function revealOf(
     reveal.correctValue = [...q.options]
       .sort((a, b) => (a.correctOrderIndex ?? 0) - (b.correctOrderIndex ?? 0))
       .map((o) => o.id);
-  } else if (q.type === 'numeric') {
+  } else if (q.type === 'numeric' || q.type === 'slider') {
     if (q.numericValue != null) reveal.correctValue = Number(q.numericValue);
   } else if (q.type === 'map_pin') {
     if (q.mapLat != null && q.mapLon != null) {

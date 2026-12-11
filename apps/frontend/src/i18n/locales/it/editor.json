@@ -10,7 +10,8 @@
     "ordering": "Ordinamento",
     "poll": "Sondaggio",
     "image_choice": "Scelta per immagini",
-    "map_pin": "Puntina sulla mappa"
+    "map_pin": "Puntina sulla mappa",
+    "slider": "Cursore"
   },
   "header": {
     "history": "Storico",
@@ -335,6 +336,9 @@
       },
       "map_pin": {
         "standard": "In base alla distanza"
+      },
+      "slider": {
+        "standard": "Per distanza"
       }
     },
     "scoringHelp": {
@@ -360,6 +364,9 @@
       },
       "map_pin": {
         "standard": "I punti calano con la distanza: tutti sull'obiettivo, circa un terzo a 1500 km. Nessun bonus di velocità."
+      },
+      "slider": {
+        "standard": "I punti calano con la distanza: tutti sull’obiettivo, circa un terzo a un decimo dell’intervallo. Nessun bonus velocità."
       }
     },
     "removeOptionConfirm": {
@@ -371,6 +378,8 @@
     "titleAdd": "Nuova domanda",
     "stretchedTime": "Il media dura {{media}} s: la domanda durerà {{total}} s (fine del media + la pausa di {{tail}} s del quiz).",
     "listenFirstLabel": "Avvia il timer alla fine del media",
+    "showLeaderboardLabel": "Mostra la classifica dopo questa domanda",
+    "showLeaderboardHint": "Disattivato: il passo successivo segue subito la risposta.",
     "listenFirstHint": "Prima ascolta, poi rispondi: nessuno può rispondere mentre l’audio o il video è in riproduzione, e dopo tutti hanno il tempo pieno per pensare.",
     "listenFirstTime": "Il media dura {{media}} s, poi iniziano i {{time}} s per rispondere.",
     "promptImageNotice": "Questa immagine nel testo della domanda starebbe meglio nei media della domanda: incorniciata su ogni schermo, ingrandibile sui telefoni, caricata in anticipo.",
@@ -427,7 +436,12 @@
     "mapPinHelp": "Fai clic sulla mappa per fissare il luogo da trovare.",
     "mapPinSearch": "Nome del luogo, o lat, lon",
     "mapPinFind": "Cerca",
-    "mapPinNotFound": "Non trovato."
+    "mapPinNotFound": "Non trovato.",
+    "sliderLegend": "Cursore",
+    "sliderMinLabel": "Minimo",
+    "sliderMaxLabel": "Massimo",
+    "sliderStepLabel": "Passo",
+    "sliderTargetLabel": "Obiettivo"
   },
   "timeline": {
     "legend": "Timeline",
@@ -727,7 +741,8 @@
     "ordering": "Il partecipante mette le scelte nell’ordine stabilito dalle posizioni (#). Tutto o niente.",
     "poll": "Solo opinioni: nessuna risposta corretta, nessun punto; la distribuzione viene mostrata alla rivelazione.",
     "image_choice": "Le risposte sono immagini, 2 o 4, ciascuna con il suo colore e la sua forma. Una sola immagine corretta, o più se impostato; punteggio come per una scelta singola o multipla.",
-    "map_pin": "I giocatori mettono una puntina su una mappa senza nomi di luoghi; i punti calano con la distanza dall'obiettivo."
+    "map_pin": "I giocatori mettono una puntina su una mappa senza nomi di luoghi; i punti calano con la distanza dall'obiettivo.",
+    "slider": "I giocatori scelgono un numero su un cursore o lo scrivono; i punti calano con la distanza dall’obiettivo."
   },
   "sessions": {
     "running_one": "{{count}} sala lo sta giocando",

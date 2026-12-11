@@ -147,6 +147,11 @@
     "map_pin": {
       "not_allowed": "只有地图标记题才有目标地点。",
       "target_required": "点击地图设置目标。"
+    },
+    "slider": {
+      "not_allowed": "只有滑块题才有范围。",
+      "range": "请将最小值设得小于最大值，步长大于 0。",
+      "target": "请将目标设在范围内。"
     }
   },
   "validation": "部分字段无效。",

@@ -148,6 +148,11 @@
     "map_pin": {
       "not_allowed": "Only a map pin question takes a target place.",
       "target_required": "Click the map to set the target."
+    },
+    "slider": {
+      "not_allowed": "Only a slider question takes a range.",
+      "range": "Set a minimum below the maximum and a step above 0.",
+      "target": "Set a target inside the range."
     }
   },
   "validation": "Some fields are invalid.",

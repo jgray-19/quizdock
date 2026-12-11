@@ -1,11 +1,13 @@
 {
   "control": {
     "types": {
-      "map_pin": "Alfinete no mapa"
+      "map_pin": "Alfinete no mapa",
+      "slider": "Controle deslizante"
     }
   },
   "rules": {
-    "map_pin": "Coloque um alfinete no mapa — quanto mais perto, mais pontos."
+    "map_pin": "Coloque um alfinete no mapa — quanto mais perto, mais pontos.",
+    "slider": "Escolha um número no controle ou digite — quanto mais perto, mais pontos."
   },
   "reveal": {
     "pinDistance": "Seu alfinete: a {{km}} km"

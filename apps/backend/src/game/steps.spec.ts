@@ -1,5 +1,5 @@
 import type { GameMeta, QuizSnapshot } from './game.types';
-import { navFor, parseStepKey, playedSteps, stepKey, waitedStep } from './steps';
+import { navFor, parseStepKey, playedSteps, standingsFollow, stepKey, waitedStep } from './steps';
 
 /** Two questions; slides before the first (s0), before the second (s1), after the last (s2). */
 const snapshot = {
@@ -11,6 +11,16 @@ const at = (state: string, currentIndex: number, over: Partial<GameMeta> = {}) =
   ({ state, currentIndex, slideIndex: -1, reviewStep: '', ...over }) as GameMeta;
 
 describe('steps', () => {
+  it('shows the standings after a scored question unless the author turned them off', () => {
+    const quiz = (showLeaderboard?: boolean) =>
+      ({
+        questions: [{ type: 'single_choice', basePoints: 1000, showLeaderboard }, {}],
+      }) as unknown as QuizSnapshot;
+    expect(standingsFollow(quiz(), 0)).toBe(true);
+    expect(standingsFollow(quiz(true), 0)).toBe(true);
+    expect(standingsFollow(quiz(false), 0)).toBe(false);
+  });
+
   it('writes and reads a step key', () => {
     expect(stepKey({ questionIndex: 3 })).toBe('q3');
     expect(stepKey({ slideIndex: 1 })).toBe('s1');

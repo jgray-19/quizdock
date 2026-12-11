@@ -98,7 +98,8 @@
       "ordering": "排序題",
       "poll": "投票題",
       "image_choice": "圖片題",
-      "map_pin": "地圖標記"
+      "map_pin": "地圖標記",
+      "slider": "滑桿"
     },
     "reviewHint": "再次顯示此題",
     "tabs": {
@@ -480,7 +481,8 @@
     "image_choice": "只有一張正確圖片——選出它。",
     "image_choice_multi": "多張正確圖片——全部勾選後送出。全對才得分。",
     "image_choice_multi_partial": "多張正確圖片——每勾對一項得分，每勾錯一項抵銷一項。",
-    "map_pin": "在地圖上放置標記——越近得分越高。"
+    "map_pin": "在地圖上放置標記——越近得分越高。",
+    "slider": "在滑桿上選擇或輸入一個數字——越接近，得分越高。"
   },
   "preview": {
     "note": "參與者此刻所見的唯讀預覽。",

@@ -98,7 +98,8 @@
       "ordering": "Reihenfolge",
       "poll": "Umfrage",
       "image_choice": "Bilder",
-      "map_pin": "Kartenpin"
+      "map_pin": "Kartenpin",
+      "slider": "Schieberegler"
     },
     "reviewHint": "Diese Frage erneut zeigen",
     "tabs": {
@@ -480,7 +481,8 @@
     "image_choice": "Ein richtiges Bild — wählen Sie es.",
     "image_choice_multi": "Mehrere richtige Bilder — alle ankreuzen, dann absenden. Alles oder nichts.",
     "image_choice_multi_partial": "Mehrere richtige Bilder — jedes richtige Kreuz zählt, jedes falsche hebt eines auf.",
-    "map_pin": "Setze einen Pin auf die Karte — je näher, desto mehr Punkte."
+    "map_pin": "Setze einen Pin auf die Karte — je näher, desto mehr Punkte.",
+    "slider": "Wähle eine Zahl auf dem Regler oder tippe sie ein — je näher, desto mehr Punkte."
   },
   "preview": {
     "note": "Schreibgeschützte Vorschau dessen, was eine teilnehmende Person gerade sieht.",

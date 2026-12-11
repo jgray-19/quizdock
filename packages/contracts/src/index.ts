@@ -12,6 +12,7 @@
 export * from './background';
 export * from './image-choice';
 export * from './map-pin';
+export * from './slider';
 export * from './media-sniff';
 export * from './preferences';
 export * from './question-media';
@@ -25,6 +26,7 @@ export * from './admin/operations';
 export * from './admin/results';
 import type { ParticipantAccess } from './preferences';
 import type { ThemeValues } from './theme';
+import type { SliderRange } from './slider';
 import type { BackgroundStyle } from './background';
 import type {
   AudioTarget,
@@ -69,6 +71,8 @@ export enum QuestionType {
   ImageChoice = 'image_choice',
   /** A pin on a map, scored by its distance to the target (see map-pin.ts). */
   MapPin = 'map_pin',
+  /** A number picked on a slider or typed, scored by its distance to the target (see slider.ts). */
+  Slider = 'slider',
 }
 
 /** Mode de points d'une question (technique §5). */
@@ -201,6 +205,8 @@ export interface QuestionStartPayload {
   mediaStartAt?: number;
   /** Listen first: the answers open when the media ends (`startedAt`), not before. */
   listenFirst?: boolean;
+  /** Slider: the range the phone offers (the target stays secret until the reveal). */
+  slider?: SliderRange;
   /**
    * The question carries a hint (SPECIFICATIONS-HINTS): when it comes, `afterS` seconds
    * after `startedAt` if the host's hints are on, and what it costs. Never its text,

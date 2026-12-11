@@ -148,6 +148,11 @@
     "map_pin": {
       "not_allowed": "Nur eine Kartenpin-Frage hat einen Zielort.",
       "target_required": "Klicke auf die Karte, um das Ziel zu setzen."
+    },
+    "slider": {
+      "not_allowed": "Nur eine Schiebereglerfrage hat einen Bereich.",
+      "range": "Setze das Minimum unter das Maximum und eine Schrittweite über 0.",
+      "target": "Setze ein Ziel innerhalb des Bereichs."
     }
   },
   "validation": "Einige Felder sind ungültig.",

@@ -62,6 +62,7 @@ export interface CreateQuestionDto {
   audioTarget?: CreateQuestionDtoAudioTarget;
   waveformSize?: CreateQuestionDtoWaveformSize;
   timerAfterMedia?: boolean;
+  showLeaderboard?: boolean;
   pointsMode?: CreateQuestionDtoPointsMode;
   scoring?: CreateQuestionDtoScoring;
   numericValue?: number;
@@ -77,6 +78,10 @@ export interface CreateQuestionDto {
      * @maximum 180
      */
   mapLon?: number;
+  sliderMin?: number;
+  sliderMax?: number;
+  /** @exclusiveMinimum 0 */
+  sliderStep?: number;
   multiSelect?: boolean;
   /** @maxItems 8 */
   options?: CreateQuestionDtoOptionsItem[];

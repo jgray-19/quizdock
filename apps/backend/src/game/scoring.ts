@@ -2,6 +2,7 @@ import {
   OPTIONS_MAX,
   distanceKm,
   mapPinShare,
+  sliderShare,
   parsePin,
   PointsMode,
   QuestionType,
@@ -132,6 +133,11 @@ export function creditFor(question: SnapshotQuestion, answer: AnswerValue): numb
       if (question.numericValue === null) return 0;
       const tol = question.numericTolerance ?? 0;
       return Math.abs(answer - question.numericValue) <= tol ? 1 : 0;
+    }
+    case QuestionType.Slider: {
+      if (typeof answer !== 'number' || !Number.isFinite(answer)) return 0;
+      if (question.numericValue === null || !question.slider) return 0;
+      return sliderShare(answer, question.numericValue, question.slider);
     }
     case QuestionType.MapPin: {
       const pin = parsePin(answer);
@@ -265,9 +271,11 @@ export function scoreAnswer(input: ScoreInput): ScoreResult {
   if (credit === 0) {
     return { correct: false, points: 0, newStreak: 0, credit };
   }
-  // `fixed` and map pins: full base points whatever the speed; else the usual time weighting.
+  // `fixed`, map pins and sliders: full base points whatever the speed; else the usual time weighting.
   const full =
-    question.pointsMode === PointsMode.Fixed || question.type === QuestionType.MapPin
+    question.pointsMode === PointsMode.Fixed ||
+    question.type === QuestionType.MapPin ||
+    question.type === QuestionType.Slider
       ? question.basePoints
       : timePoints(question.basePoints, tMs / 1000, question.timeLimitS);
   // The hint takes its share of the question's points, never of the streak bonus.

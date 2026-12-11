@@ -53,8 +53,8 @@ describe('QuestionForm', () => {
     setMarkdownField('Énoncé', 'Capitale ?');
     expect(screen.getByLabelText('choix 1')).toBeInTheDocument();
     expect(screen.getByLabelText('choix 2')).toBeInTheDocument();
-    // marque la 1re option correcte (radio pour single_choice)
-    fireEvent.click(screen.getAllByRole('radio')[0]);
+    // marque la 1re option correcte (case à cocher pour single_choice)
+    fireEvent.click(screen.getAllByRole('checkbox', { name: 'Correcte' })[0]);
     fireEvent.click(screen.getByText('Ajouter'));
 
     await waitFor(() => expect(onClose).toHaveBeenCalled());
@@ -231,7 +231,7 @@ describe('QuestionForm', () => {
     // Picked, it says what it gives; applied, it is the question's.
     expect(layouts.getByText(/L’image ou la vidéo à gauche, le texte à côté/)).toBeInTheDocument();
     fireEvent.click(layouts.getByRole('button', { name: 'Appliquer' }));
-    fireEvent.click(screen.getAllByRole('radio')[0]);
+    fireEvent.click(screen.getAllByRole('checkbox', { name: 'Correcte' })[0]);
     fireEvent.click(screen.getByText('Ajouter'));
     await waitFor(() => expect(onClose).toHaveBeenCalled());
     const payload = lastPost(fetchMock);
@@ -251,7 +251,7 @@ describe('QuestionForm', () => {
     fireEvent.change(screen.getByLabelText('Affichage de la réponse (s)'), {
       target: { value: '12' },
     });
-    fireEvent.click(screen.getAllByRole('radio')[0]);
+    fireEvent.click(screen.getAllByRole('checkbox', { name: 'Correcte' })[0]);
     fireEvent.click(screen.getByText('Ajouter'));
 
     await waitFor(() => expect(onClose).toHaveBeenCalled());
@@ -608,7 +608,7 @@ describe('QuestionForm — the timeline', () => {
     expect(
       screen.getByRole('button', { name: 'Explication, affichée avec la bonne réponse' }),
     ).toBeInTheDocument();
-    fireEvent.click(screen.getAllByRole('radio')[0]);
+    fireEvent.click(screen.getAllByRole('checkbox', { name: 'Correcte' })[0]);
     fireEvent.click(screen.getByText('Ajouter'));
     await waitFor(() => expect(onClose).toHaveBeenCalled());
     expect(lastPost(fetchMock).answerExplanation).toBe('Parce que.');
@@ -634,7 +634,7 @@ describe('QuestionForm — the timeline', () => {
     fireEvent.keyDown(screen.getByRole('dialog', { name: 'Ajouter un élément' }), {
       key: 'Escape',
     });
-    fireEvent.click(screen.getAllByRole('radio')[0]);
+    fireEvent.click(screen.getAllByRole('checkbox', { name: 'Correcte' })[0]);
     fireEvent.click(screen.getByText('Ajouter'));
     await waitFor(() => expect(onClose).toHaveBeenCalled());
     expect(lastPost(fetchMock).hint).toEqual({
@@ -965,7 +965,7 @@ describe('QuestionForm — image choice', () => {
     fireEvent.change(screen.getByLabelText('Type'), {
       target: { value: 'single_choice' },
     });
-    fireEvent.click(screen.getAllByRole('radio')[0]);
+    fireEvent.click(screen.getAllByRole('checkbox', { name: 'Correcte' })[0]);
     fireEvent.click(screen.getByText('Enregistrer'));
     // Saved, the editor stays open (#195).
     expect(await screen.findByText('Enregistré')).toBeInTheDocument();
@@ -1212,6 +1212,7 @@ describe('QuestionForm — a loaded question saves as it was', () => {
     mediaStyle: null,
     hint: null,
     timerAfterMedia: false,
+    showLeaderboard: true,
     pointsMode: 'standard',
     scoring: 'standard',
     numericValue: null,
@@ -1241,6 +1242,7 @@ describe('QuestionForm — a loaded question saves as it was', () => {
         mediaPosition: 'left',
         hint: { text: 'Un hymne de 1921', afterS: 8, penaltyPct: 30 },
         timerAfterMedia: true,
+        showLeaderboard: false,
         revealDelayS: 7,
         pointsMode: 'double',
         answerExplanation: 'Parce que',
@@ -1264,6 +1266,7 @@ describe('QuestionForm — a loaded question saves as it was', () => {
           penaltyPct: 30,
         },
         timerAfterMedia: true,
+        showLeaderboard: false,
         pointsMode: 'double',
         scoring: 'standard',
         media: { visual: null, audio: SOUND },
@@ -1300,6 +1303,7 @@ describe('QuestionForm — a loaded question saves as it was', () => {
         mediaPosition: 'right',
         mediaStyle: { ratio: '4:3', fit: 'cover' },
         timerAfterMedia: false,
+        showLeaderboard: true,
         pointsMode: 'standard',
         scoring: 'partial',
         media: {
@@ -1331,6 +1335,7 @@ describe('QuestionForm — a loaded question saves as it was', () => {
         waveformSize: 'M',
         mediaPosition: 'bottom',
         timerAfterMedia: false,
+        showLeaderboard: true,
         pointsMode: 'standard',
         scoring: 'closest',
         media: { visual: null, audio: null },
@@ -1356,6 +1361,7 @@ describe('QuestionForm — a loaded question saves as it was', () => {
         waveformSize: 'M',
         mediaPosition: 'bottom',
         timerAfterMedia: false,
+        showLeaderboard: true,
         pointsMode: 'standard',
         scoring: 'lenient',
         media: { visual: null, audio: null },
@@ -1382,6 +1388,7 @@ describe('QuestionForm — a loaded question saves as it was', () => {
         waveformSize: 'M',
         mediaPosition: 'bottom',
         timerAfterMedia: false,
+        showLeaderboard: true,
         pointsMode: 'standard',
         scoring: 'standard',
         media: { visual: null, audio: null },
@@ -1436,6 +1443,7 @@ describe('QuestionForm — a loaded question saves as it was', () => {
         waveformSize: 'M',
         mediaPosition: 'bottom',
         timerAfterMedia: false,
+        showLeaderboard: true,
         pointsMode: 'standard',
         scoring: 'partial',
         media: { visual: null, audio: SOUND },

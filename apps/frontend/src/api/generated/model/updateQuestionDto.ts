@@ -62,6 +62,7 @@ export interface UpdateQuestionDto {
   audioTarget?: UpdateQuestionDtoAudioTarget;
   waveformSize?: UpdateQuestionDtoWaveformSize;
   timerAfterMedia?: boolean;
+  showLeaderboard?: boolean;
   pointsMode?: UpdateQuestionDtoPointsMode;
   scoring?: UpdateQuestionDtoScoring;
   numericValue?: number;
@@ -77,6 +78,10 @@ export interface UpdateQuestionDto {
      * @maximum 180
      */
   mapLon?: number;
+  sliderMin?: number;
+  sliderMax?: number;
+  /** @exclusiveMinimum 0 */
+  sliderStep?: number;
   multiSelect?: boolean;
   /** @maxItems 8 */
   options?: UpdateQuestionDtoOptionsItem[];

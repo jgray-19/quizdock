@@ -46,6 +46,8 @@ enum QuestionType {
   image_choice
   /// A pin on a map, scored by its distance to the target.
   map_pin
+  /// A number on a slider (or typed), scored by its distance to the target.
+  slider
 
   @@map("question_type")
 }
@@ -300,6 +302,8 @@ model Question {
   hint               Json?
   /// The timer starts when the media ends (listen first, then answer); needs a known duration.
   timerAfterMedia    Boolean         @default(false) @map("timer_after_media")
+  /// The quiz's standings get a step of their own after this question's reveal.
+  showLeaderboard    Boolean         @default(true) @map("show_leaderboard")
   pointsMode         PointsMode      @default(standard) @map("points_mode")
   scoring            QuestionScoring @default(standard)
   numericValue       Decimal?        @map("numeric_value")
@@ -307,6 +311,10 @@ model Question {
   /// map_pin: the target place, in degrees.
   mapLat             Float?          @map("map_lat")
   mapLon             Float?          @map("map_lon")
+  /// slider: its range and step; the target is `numericValue`.
+  sliderMin          Float?          @map("slider_min")
+  sliderMax          Float?          @map("slider_max")
+  sliderStep         Float?          @map("slider_step")
   /// image_choice: several pictures may be right (scored like a multiple choice).
   multiSelect        Boolean         @default(false) @map("multi_select")
   createdAt          DateTime        @default(now()) @map("created_at") @db.Timestamptz(6)

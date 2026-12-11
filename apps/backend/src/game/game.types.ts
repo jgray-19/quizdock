@@ -1,4 +1,5 @@
 import type {
+  SliderRange,
   MediaPosition,
   MediaStyle,
   QuestionHint,
@@ -56,6 +57,8 @@ export interface SnapshotQuestion {
   /** Its hint (SPECIFICATIONS-HINTS); absent = none. Its text never leaves before it is revealed. */
   hint?: SnapshotHint;
   timerAfterMedia?: boolean;
+  /** The standings follow its reveal; absent (older snapshots) = they do. */
+  showLeaderboard?: boolean;
   /** Which devices play its sound; null (or absent, older snapshots) = the game's default. */
   audioTarget?: AudioTarget | null;
   /** Markdown shown at REVEAL only (#5) — never part of `question:start`. */
@@ -76,6 +79,8 @@ export interface SnapshotQuestion {
   /** map_pin target — server secret until reveal (absent in older snapshots). */
   mapLat?: number | null;
   mapLon?: number | null;
+  /** slider range (public: the phone draws it); its target is `numericValue`. */
+  slider?: SliderRange;
   /** Réponses acceptées **normalisées** (type `text_input`) — secret serveur. */
   acceptedAnswersNormalized: string[];
   /** image_choice: several pictures may be right (absent = one, older snapshots). */

@@ -150,6 +150,11 @@
     "map_pin": {
       "not_allowed": "Tylko pytanie z pinezką na mapie ma miejsce docelowe.",
       "target_required": "Kliknij mapę, aby ustawić cel."
+    },
+    "slider": {
+      "not_allowed": "Tylko pytanie z suwakiem ma zakres.",
+      "range": "Ustaw minimum poniżej maksimum i krok powyżej 0.",
+      "target": "Ustaw cel w zakresie."
     }
   },
   "validation": "Niektóre pola są nieprawidłowe.",

@@ -10,7 +10,8 @@
     "ordering": "Kolejność",
     "poll": "Ankieta",
     "image_choice": "Wybór obrazów",
-    "map_pin": "Pinezka na mapie"
+    "map_pin": "Pinezka na mapie",
+    "slider": "Suwak"
   },
   "header": {
     "history": "Historia",
@@ -339,6 +340,9 @@
       },
       "map_pin": {
         "standard": "Według odległości"
+      },
+      "slider": {
+        "standard": "Według odległości"
       }
     },
     "scoringHelp": {
@@ -364,6 +368,9 @@
       },
       "map_pin": {
         "standard": "Punkty maleją z odległością: pełne w celu, około jednej trzeciej przy 1500 km. Bez premii za szybkość."
+      },
+      "slider": {
+        "standard": "Punkty maleją z odległością: wszystkie w celu, około jednej trzeciej przy jednej dziesiątej zakresu. Bez premii za szybkość."
       }
     },
     "removeOptionConfirm": {
@@ -375,6 +382,8 @@
     "titleAdd": "Nowe pytanie",
     "stretchedTime": "Nagranie trwa {{media}} s: pytanie potrwa {{total}} s (koniec nagrania + pauza quizu {{tail}} s).",
     "listenFirstLabel": "Uruchom licznik po zakończeniu nagrania",
+    "showLeaderboardLabel": "Pokaż ranking po tym pytaniu",
+    "showLeaderboardHint": "Wyłączone: następny krok pojawia się zaraz po odpowiedzi.",
     "listenFirstHint": "Najpierw słuchaj, potem odpowiadaj: nikt nie może odpowiedzieć, gdy gra nagranie lub film, a potem każdy ma pełny czas do namysłu.",
     "listenFirstTime": "Nagranie trwa {{media}} s, potem zaczyna się {{time}} s na odpowiedź.",
     "promptImageNotice": "Ten obraz w treści pytania lepiej sprawdzi się w multimediach pytania: wykadrowany na każdym ekranie, powiększalny na telefonach, wczytywany z wyprzedzeniem.",
@@ -430,7 +439,12 @@
     "mapPinHelp": "Kliknij mapę, aby ustawić miejsce do odnalezienia.",
     "mapPinSearch": "Nazwa miejsca lub szer., dł.",
     "mapPinFind": "Szukaj",
-    "mapPinNotFound": "Nie znaleziono."
+    "mapPinNotFound": "Nie znaleziono.",
+    "sliderLegend": "Suwak",
+    "sliderMinLabel": "Minimum",
+    "sliderMaxLabel": "Maksimum",
+    "sliderStepLabel": "Krok",
+    "sliderTargetLabel": "Cel"
   },
   "timeline": {
     "legend": "Oś czasu",
@@ -731,7 +745,8 @@
     "ordering": "Uczestnik układa warianty w kolejności wyznaczonej przez pozycje (#). Wszystko albo nic.",
     "poll": "Tylko opinia: bez poprawnej odpowiedzi, bez punktów; rozkład głosów jest pokazywany przy odsłonięciu.",
     "image_choice": "Odpowiedziami są obrazy, 2 lub 4, każdy z własnym kolorem i kształtem. Jeden poprawny obraz albo kilka, jeśli tak ustawiono; punktowane jak wybór pojedynczy lub wielokrotny.",
-    "map_pin": "Gracze wbijają pinezkę w mapę bez nazw miejsc; punkty maleją wraz z odległością od celu."
+    "map_pin": "Gracze wbijają pinezkę w mapę bez nazw miejsc; punkty maleją wraz z odległością od celu.",
+    "slider": "Gracze wybierają liczbę na suwaku lub ją wpisują; punkty maleją z odległością od celu."
   },
   "sessions": {
     "running_one": "Rozgrywa go {{count}} pokój",

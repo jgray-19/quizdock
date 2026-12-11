@@ -10,7 +10,8 @@
     "ordering": "排序題",
     "poll": "投票題",
     "image_choice": "圖片選擇",
-    "map_pin": "地圖標記"
+    "map_pin": "地圖標記",
+    "slider": "滑桿"
   },
   "header": {
     "history": "歷史",
@@ -331,6 +332,9 @@
       },
       "map_pin": {
         "standard": "依距離"
+      },
+      "slider": {
+        "standard": "依距離"
       }
     },
     "scoringHelp": {
@@ -356,6 +360,9 @@
       },
       "map_pin": {
         "standard": "得分隨距離降低：在目標處得滿分，1500 公里處約為三分之一。無速度加分。"
+      },
+      "slider": {
+        "standard": "得分隨距離減少：命中目標得滿分，偏離範圍的十分之一約得三分之一。無速度加分。"
       }
     },
     "removeOptionConfirm": {
@@ -367,6 +374,8 @@
     "titleAdd": "新增題目",
     "stretchedTime": "媒體長度 {{media}} 秒：此題將持續 {{total}} 秒（媒體結束 + 測驗設定的 {{tail}} 秒停頓）。",
     "listenFirstLabel": "媒體結束後再開始計時",
+    "showLeaderboardLabel": "在此題之後顯示排行榜",
+    "showLeaderboardHint": "關閉：答案之後直接進入下一步。",
     "listenFirstHint": "先聽後答：播放音訊或影片期間無法作答，之後每個人都有相同的思考時間。",
     "listenFirstTime": "媒體播放 {{media}} 秒，然後開始 {{time}} 秒的作答時間。",
     "promptImageNotice": "題幹中的這張圖片放在題目媒體中會更好：在所有螢幕上都有合適的框，可在手機上放大，並會預先載入。",
@@ -422,7 +431,12 @@
     "mapPinHelp": "點擊地圖設定要找的地點。",
     "mapPinSearch": "地名，或 緯度, 經度",
     "mapPinFind": "搜尋",
-    "mapPinNotFound": "找不到。"
+    "mapPinNotFound": "找不到。",
+    "sliderLegend": "滑桿",
+    "sliderMinLabel": "最小值",
+    "sliderMaxLabel": "最大值",
+    "sliderStepLabel": "間距",
+    "sliderTargetLabel": "目標"
   },
   "timeline": {
     "legend": "時間軸",
@@ -721,7 +735,8 @@
     "ordering": "參與者按位置 (#) 定義的順序排列選項。全對才得分。",
     "poll": "僅收集意見：沒有正確答案，不計分；揭曉時顯示分布。",
     "image_choice": "答案是圖片，2 張或 4 張，每張有自己的顏色和形狀。一張正確圖片，或設定後多張；依單選或多選計分。",
-    "map_pin": "玩家在沒有地名的地圖上放置標記；離目標越遠，得分越低。"
+    "map_pin": "玩家在沒有地名的地圖上放置標記；離目標越遠，得分越低。",
+    "slider": "玩家在滑桿上選擇或輸入一個數字；得分隨與目標的距離減少。"
   },
   "sessions": {
     "running_one": "{{count}} 個房間正在進行",

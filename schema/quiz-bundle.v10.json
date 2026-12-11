@@ -568,7 +568,8 @@
                   "ordering",
                   "poll",
                   "image_choice",
-                  "map_pin"
+                  "map_pin",
+                  "slider"
                 ]
               },
               "prompt": {
@@ -843,6 +844,9 @@
               "timerAfterMedia": {
                 "type": "boolean"
               },
+              "showLeaderboard": {
+                "type": "boolean"
+              },
               "pointsMode": {
                 "type": "string",
                 "enum": [
@@ -871,6 +875,15 @@
                 "type": "number"
               },
               "mapLon": {
+                "type": "number"
+              },
+              "sliderMin": {
+                "type": "number"
+              },
+              "sliderMax": {
+                "type": "number"
+              },
+              "sliderStep": {
                 "type": "number"
               },
               "multiSelect": {

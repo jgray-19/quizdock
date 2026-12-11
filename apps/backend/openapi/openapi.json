@@ -4669,7 +4669,8 @@
                     "ordering",
                     "poll",
                     "image_choice",
-                    "map_pin"
+                    "map_pin",
+                    "slider"
                   ]
                 },
                 "prompt": {
@@ -5037,6 +5038,9 @@
                 "timerAfterMedia": {
                   "type": "boolean"
                 },
+                "showLeaderboard": {
+                  "type": "boolean"
+                },
                 "pointsMode": {
                   "type": "string",
                   "enum": [
@@ -5068,6 +5072,18 @@
                   "nullable": true
                 },
                 "mapLon": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "sliderMin": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "sliderMax": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "sliderStep": {
                   "type": "number",
                   "nullable": true
                 },
@@ -5192,12 +5208,16 @@
                 "mediaStyle",
                 "hint",
                 "timerAfterMedia",
+                "showLeaderboard",
                 "pointsMode",
                 "scoring",
                 "numericValue",
                 "numericTolerance",
                 "mapLat",
                 "mapLon",
+                "sliderMin",
+                "sliderMax",
+                "sliderStep",
                 "multiSelect",
                 "options",
                 "acceptedAnswers"
@@ -9388,7 +9408,8 @@
                     "ordering",
                     "poll",
                     "image_choice",
-                    "map_pin"
+                    "map_pin",
+                    "slider"
                   ]
                 },
                 "prompt": {
@@ -9756,6 +9777,9 @@
                 "timerAfterMedia": {
                   "type": "boolean"
                 },
+                "showLeaderboard": {
+                  "type": "boolean"
+                },
                 "pointsMode": {
                   "type": "string",
                   "enum": [
@@ -9787,6 +9811,18 @@
                   "nullable": true
                 },
                 "mapLon": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "sliderMin": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "sliderMax": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "sliderStep": {
                   "type": "number",
                   "nullable": true
                 },
@@ -9911,12 +9947,16 @@
                 "mediaStyle",
                 "hint",
                 "timerAfterMedia",
+                "showLeaderboard",
                 "pointsMode",
                 "scoring",
                 "numericValue",
                 "numericTolerance",
                 "mapLat",
                 "mapLon",
+                "sliderMin",
+                "sliderMax",
+                "sliderStep",
                 "multiSelect",
                 "options",
                 "acceptedAnswers"
@@ -10742,7 +10782,8 @@
                     "ordering",
                     "poll",
                     "image_choice",
-                    "map_pin"
+                    "map_pin",
+                    "slider"
                   ]
                 },
                 "prompt": {
@@ -11110,6 +11151,9 @@
                 "timerAfterMedia": {
                   "type": "boolean"
                 },
+                "showLeaderboard": {
+                  "type": "boolean"
+                },
                 "pointsMode": {
                   "type": "string",
                   "enum": [
@@ -11141,6 +11185,18 @@
                   "nullable": true
                 },
                 "mapLon": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "sliderMin": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "sliderMax": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "sliderStep": {
                   "type": "number",
                   "nullable": true
                 },
@@ -11265,12 +11321,16 @@
                 "mediaStyle",
                 "hint",
                 "timerAfterMedia",
+                "showLeaderboard",
                 "pointsMode",
                 "scoring",
                 "numericValue",
                 "numericTolerance",
                 "mapLat",
                 "mapLon",
+                "sliderMin",
+                "sliderMax",
+                "sliderStep",
                 "multiSelect",
                 "options",
                 "acceptedAnswers"
@@ -11952,7 +12012,8 @@
               "ordering",
               "poll",
               "image_choice",
-              "map_pin"
+              "map_pin",
+              "slider"
             ]
           },
           "prompt": {
@@ -12330,6 +12391,10 @@
             "default": false,
             "type": "boolean"
           },
+          "showLeaderboard": {
+            "default": true,
+            "type": "boolean"
+          },
           "pointsMode": {
             "default": "standard",
             "type": "string",
@@ -12366,6 +12431,17 @@
             "type": "number",
             "minimum": -180,
             "maximum": 180
+          },
+          "sliderMin": {
+            "type": "number"
+          },
+          "sliderMax": {
+            "type": "number"
+          },
+          "sliderStep": {
+            "type": "number",
+            "exclusiveMinimum": true,
+            "minimum": 0
           },
           "multiSelect": {
             "default": false,
@@ -12482,7 +12558,8 @@
               "ordering",
               "poll",
               "image_choice",
-              "map_pin"
+              "map_pin",
+              "slider"
             ]
           },
           "prompt": {
@@ -12850,6 +12927,9 @@
           "timerAfterMedia": {
             "type": "boolean"
           },
+          "showLeaderboard": {
+            "type": "boolean"
+          },
           "pointsMode": {
             "type": "string",
             "enum": [
@@ -12881,6 +12961,18 @@
             "nullable": true
           },
           "mapLon": {
+            "type": "number",
+            "nullable": true
+          },
+          "sliderMin": {
+            "type": "number",
+            "nullable": true
+          },
+          "sliderMax": {
+            "type": "number",
+            "nullable": true
+          },
+          "sliderStep": {
             "type": "number",
             "nullable": true
           },
@@ -13005,12 +13097,16 @@
           "mediaStyle",
           "hint",
           "timerAfterMedia",
+          "showLeaderboard",
           "pointsMode",
           "scoring",
           "numericValue",
           "numericTolerance",
           "mapLat",
           "mapLon",
+          "sliderMin",
+          "sliderMax",
+          "sliderStep",
           "multiSelect",
           "options",
           "acceptedAnswers"
@@ -13061,7 +13157,8 @@
               "ordering",
               "poll",
               "image_choice",
-              "map_pin"
+              "map_pin",
+              "slider"
             ]
           },
           "prompt": {
@@ -13439,6 +13536,10 @@
             "default": false,
             "type": "boolean"
           },
+          "showLeaderboard": {
+            "default": true,
+            "type": "boolean"
+          },
           "pointsMode": {
             "default": "standard",
             "type": "string",
@@ -13475,6 +13576,17 @@
             "type": "number",
             "minimum": -180,
             "maximum": 180
+          },
+          "sliderMin": {
+            "type": "number"
+          },
+          "sliderMax": {
+            "type": "number"
+          },
+          "sliderStep": {
+            "type": "number",
+            "exclusiveMinimum": true,
+            "minimum": 0
           },
           "multiSelect": {
             "default": false,

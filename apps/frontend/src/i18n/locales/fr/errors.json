@@ -149,6 +149,11 @@
     "map_pin": {
       "not_allowed": "Seule une question épingle sur carte prend un lieu cible.",
       "target_required": "Cliquez sur la carte pour placer la cible."
+    },
+    "slider": {
+      "not_allowed": "Seule une question curseur a une plage.",
+      "range": "Mettez un minimum sous le maximum et un pas au-dessus de 0.",
+      "target": "Mettez une cible dans la plage."
     }
   },
   "validation": "Certains champs sont invalides.",

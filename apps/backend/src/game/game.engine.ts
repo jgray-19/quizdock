@@ -32,6 +32,7 @@ import type {
   MediaPreloadPayload,
   MediaReadinessPayload,
   PinRow,
+  ClosestRow,
   PlayerPresence,
   QuestionHintPayload,
   QuestionRevealPayload,
@@ -1027,6 +1028,10 @@ export class GameEngine {
       common.pins = await this.pinRows(pin, question, records);
       return common;
     }
+    if (question.type === QuestionType.Slider) {
+      common.closest = await this.sliderRows(pin, question, records);
+      return common;
+    }
     if (!isDeferred(question)) return common;
     const players = await this.game.players(pin);
     const rows = rankClosest(
@@ -1046,6 +1051,38 @@ export class GameEngine {
       };
     });
     return common;
+  }
+
+  /** A slider question's 10 closest answers with their points (scored on submit). */
+  private async sliderRows(
+    pin: string,
+    question: SnapshotQuestion,
+    records: Map<string, AnswerRecord>,
+  ): Promise<ClosestRow[]> {
+    const target = question.numericValue;
+    if (target === null) return [];
+    const players = await this.game.players(pin);
+    const rows = [...records]
+      .filter(([, r]) => typeof r.answer === 'number' && Number.isFinite(r.answer))
+      .map(([key, r]) => ({
+        key,
+        value: r.answer as number,
+        distance: Math.abs((r.answer as number) - target),
+        points: r.pointsAwarded,
+      }))
+      .sort((a, b) => a.distance - b.distance);
+    return rows.slice(0, 10).map((r, i) => {
+      const p = players.get(r.key);
+      const tied = i > 0 && rows[i - 1]!.distance === r.distance;
+      return {
+        nickname: p?.nickname ?? '?',
+        avatar: p?.avatar,
+        value: r.value,
+        distance: r.distance,
+        rank: tied ? rows.findIndex((x) => x.distance === r.distance) + 1 : i + 1,
+        points: r.points,
+      };
+    });
   }
 
   /** Every pin of a map pin question with its distance and points, the closest first. */

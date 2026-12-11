@@ -10,7 +10,8 @@
     "ordering": "Ordenar",
     "poll": "Encuesta",
     "image_choice": "Elección con imágenes",
-    "map_pin": "Chincheta en mapa"
+    "map_pin": "Chincheta en mapa",
+    "slider": "Deslizador"
   },
   "header": {
     "history": "Historial",
@@ -335,6 +336,9 @@
       },
       "map_pin": {
         "standard": "Según la distancia"
+      },
+      "slider": {
+        "standard": "Por distancia"
       }
     },
     "scoringHelp": {
@@ -360,6 +364,9 @@
       },
       "map_pin": {
         "standard": "Los puntos bajan con la distancia: todos en el objetivo, alrededor de un tercio a 1500 km. Sin bonus de velocidad."
+      },
+      "slider": {
+        "standard": "Los puntos bajan con la distancia: todos en el objetivo, un tercio a una décima del rango. Sin bonus de velocidad."
       }
     },
     "removeOptionConfirm": {
@@ -371,6 +378,8 @@
     "titleAdd": "Nueva pregunta",
     "stretchedTime": "El medio dura {{media}} s: la pregunta durará {{total}} s (final del medio + pausa de {{tail}} s del quiz).",
     "listenFirstLabel": "Iniciar el cronómetro al terminar el medio",
+    "showLeaderboardLabel": "Mostrar la clasificación después de esta pregunta",
+    "showLeaderboardHint": "Desactivado: el siguiente paso sigue directamente a la respuesta.",
     "listenFirstHint": "Primero escuchar, luego responder: nadie puede responder mientras suena el audio o el vídeo, y después todos tienen el mismo tiempo para pensar.",
     "listenFirstTime": "El medio dura {{media}} s y luego empiezan los {{time}} s para responder.",
     "promptImageNotice": "Esta imagen del enunciado estaría mejor en los medios de la pregunta: encuadrada en todas las pantallas, ampliable en los teléfonos, cargada de antemano.",
@@ -426,7 +435,12 @@
     "mapPinHelp": "Haz clic en el mapa para fijar el lugar que hay que encontrar.",
     "mapPinSearch": "Nombre del lugar, o lat, lon",
     "mapPinFind": "Buscar",
-    "mapPinNotFound": "No encontrado."
+    "mapPinNotFound": "No encontrado.",
+    "sliderLegend": "Deslizador",
+    "sliderMinLabel": "Mínimo",
+    "sliderMaxLabel": "Máximo",
+    "sliderStepLabel": "Paso",
+    "sliderTargetLabel": "Objetivo"
   },
   "timeline": {
     "legend": "Línea de tiempo",
@@ -726,7 +740,8 @@
     "ordering": "El participante ordena las opciones según las posiciones (#). Todo o nada.",
     "poll": "Sondeo de opinión: sin respuesta correcta ni puntos; la distribución se muestra al revelar.",
     "image_choice": "Las respuestas son imágenes, 2 o 4, cada una con su color y su forma. Una imagen correcta, o varias si se activa; se puntúa como una opción única o múltiple.",
-    "map_pin": "Los jugadores colocan una chincheta en un mapa sin nombres de lugares; los puntos bajan con la distancia al objetivo."
+    "map_pin": "Los jugadores colocan una chincheta en un mapa sin nombres de lugares; los puntos bajan con la distancia al objetivo.",
+    "slider": "Los jugadores eligen un número en un deslizador o lo escriben; los puntos bajan con la distancia al objetivo."
   },
   "sessions": {
     "running_one": "{{count}} sala lo está jugando",

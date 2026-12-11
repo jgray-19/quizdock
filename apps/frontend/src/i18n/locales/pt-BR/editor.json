@@ -1,6 +1,7 @@
 {
   "questionType": {
-    "map_pin": "Alfinete no mapa"
+    "map_pin": "Alfinete no mapa",
+    "slider": "Controle deslizante"
   },
   "questionForm": {
     "mapPinLegend": "Alvo",
@@ -8,18 +9,32 @@
     "mapPinSearch": "Nome do lugar, ou lat, lon",
     "mapPinFind": "Buscar",
     "mapPinNotFound": "Não encontrado.",
+    "sliderLegend": "Controle deslizante",
+    "sliderMinLabel": "Mínimo",
+    "sliderMaxLabel": "Máximo",
+    "sliderStepLabel": "Passo",
+    "sliderTargetLabel": "Alvo",
+    "showLeaderboardLabel": "Mostrar a classificação após esta pergunta",
+    "showLeaderboardHint": "Desligado: a próxima etapa vem logo após a resposta.",
     "scoring": {
       "map_pin": {
+        "standard": "Pela distância"
+      },
+      "slider": {
         "standard": "Pela distância"
       }
     },
     "scoringHelp": {
       "map_pin": {
         "standard": "Os pontos caem com a distância: todos no alvo, cerca de um terço a 1500 km. Sem bônus de velocidade."
+      },
+      "slider": {
+        "standard": "Os pontos caem com a distância: tudo no alvo, cerca de um terço a um décimo do intervalo. Sem bônus de velocidade."
       }
     }
   },
   "questionTypeHelp": {
-    "map_pin": "Os jogadores colocam um alfinete num mapa sem nomes de lugares; os pontos caem com a distância até o alvo."
+    "map_pin": "Os jogadores colocam um alfinete num mapa sem nomes de lugares; os pontos caem com a distância até o alvo.",
+    "slider": "Os jogadores escolhem um número num controle deslizante ou digitam; os pontos caem com a distância do alvo."
   }
 }

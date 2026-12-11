@@ -44,7 +44,8 @@ export const BUNDLE_FORMAT = 'quizdock/quiz';
  * Version 9: a question's picture or video may sit behind its text, or alone in its place
  * (`mediaPosition` `behind`, `alone`), and be framed and revealed (`mediaStyle`); a question's
  * hint (`hint`).
- * Version 10: map pin questions (`map_pin`), their target as `mapLat`, `mapLon`.
+ * Version 10: map pin questions (`map_pin`), their target as `mapLat`, `mapLon`; slider
+ * questions (`slider`), their range as `sliderMin`, `sliderMax`, `sliderStep`.
  */
 export const BUNDLE_VERSION = 10;
 
@@ -235,6 +236,8 @@ export const questionBundleSchema = z.object({
     .optional(),
   /** The timer starts when the media ends (version 3); absent = with the question. */
   timerAfterMedia: z.boolean().optional(),
+  /** The standings follow its reveal (version 10); absent = they do. */
+  showLeaderboard: z.boolean().optional(),
   pointsMode: z.enum(['standard', 'double', 'none', 'fixed']).optional(),
   scoring: z.enum(['standard', 'closest', 'partial', 'lenient']).optional(),
   numericValue: z.number().optional(),
@@ -242,6 +245,10 @@ export const questionBundleSchema = z.object({
   /** map_pin: the target place, in degrees (version 10). */
   mapLat: z.number().optional(),
   mapLon: z.number().optional(),
+  /** slider (version 10): its range and step; the target is `numericValue`. */
+  sliderMin: z.number().optional(),
+  sliderMax: z.number().optional(),
+  sliderStep: z.number().optional(),
   /** image_choice: several pictures may be right (version 6); absent = one. */
   multiSelect: z.boolean().optional(),
   options: z.array(optionBundleSchema).optional(),

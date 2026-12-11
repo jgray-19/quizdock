@@ -100,7 +100,8 @@
       "ordering": "Orden",
       "poll": "Encuesta",
       "image_choice": "Imágenes",
-      "map_pin": "Chincheta en mapa"
+      "map_pin": "Chincheta en mapa",
+      "slider": "Deslizador"
     },
     "reviewHint": "Volver a mostrar esta pregunta",
     "tabs": {
@@ -490,7 +491,8 @@
     "image_choice": "Una imagen correcta — elígela.",
     "image_choice_multi": "Varias imágenes correctas — márcalas todas y envía. Todo o nada.",
     "image_choice_multi_partial": "Varias imágenes correctas — cada marca correcta cuenta, cada errónea anula una.",
-    "map_pin": "Coloca una chincheta en el mapa: cuanto más cerca, más puntos."
+    "map_pin": "Coloca una chincheta en el mapa: cuanto más cerca, más puntos.",
+    "slider": "Elige un número en el deslizador o escríbelo: cuanto más cerca, más puntos."
   },
   "preview": {
     "note": "Vista de solo lectura de lo que ve un participante ahora mismo.",

@@ -31,7 +31,7 @@ export type QType = QuestionTypeName;
 export const TYPES = QUESTION_TYPES;
 // Eight distinct colour+shape pairs, one per position: no two options ever look alike (max 8).
 export const PAIRS = OPTION_ORDER;
-export const SINGLE_CORRECT: QType[] = ['single_choice', 'true_false'];
+export const SINGLE_CORRECT: QType[] = ['true_false'];
 
 export interface OptionValue {
   /** Client-only stable key (drag and drop); never sent. */
@@ -66,6 +66,8 @@ export interface FormValues {
   hint: QuestionHint | null;
   /** Listen first: the timer starts when the media ends. */
   timerAfterMedia: boolean;
+  /** The quiz's standings follow its reveal. */
+  showLeaderboard: boolean;
   pointsMode: 'standard' | 'double' | 'none' | 'fixed';
   scoring: Scoring;
   /** Empty (null) until the author sets it: a draft may wait for it. */
@@ -74,6 +76,10 @@ export interface FormValues {
   /** Map pin: the target place; null until the author clicks the map. */
   mapLat: number | null;
   mapLon: number | null;
+  /** slider: its range and step; the target is `numericValue`. */
+  sliderMin: number | null;
+  sliderMax: number | null;
+  sliderStep: number | null;
   /** Image choice: several pictures may be right. */
   multiSelect: boolean;
   options: OptionValue[];
@@ -114,12 +120,16 @@ export function initialValues(q?: QuizDetailDtoQuestionsItem): FormValues {
       mediaStyle: {},
       hint: null,
       timerAfterMedia: false,
+      showLeaderboard: true,
       pointsMode: 'standard',
       scoring: 'standard',
       numericValue: null,
       numericTolerance: 0,
       mapLat: null,
       mapLon: null,
+      sliderMin: 0,
+      sliderMax: 100,
+      sliderStep: 1,
       multiSelect: false,
       options: [newOption(0), newOption(1)],
       acceptedAnswers: [],
@@ -145,6 +155,7 @@ export function initialValues(q?: QuizDetailDtoQuestionsItem): FormValues {
     mediaStyle: (q.mediaStyle as MediaStyle | null | undefined) ?? {},
     hint: (q.hint as QuestionHint | null | undefined) ?? null,
     timerAfterMedia: q.timerAfterMedia ?? false,
+    showLeaderboard: q.showLeaderboard ?? true,
     // A poll is stored as 'none', which the menu does not offer: the poll's own
     // setting stays out of the form, so a change of type starts from 'standard'.
     pointsMode: (q.pointsMode === 'none' ? 'standard' : q.pointsMode) as FormValues['pointsMode'],
@@ -153,6 +164,9 @@ export function initialValues(q?: QuizDetailDtoQuestionsItem): FormValues {
     numericTolerance: q.numericTolerance == null ? null : Number(q.numericTolerance),
     mapLat: q.mapLat ?? null,
     mapLon: q.mapLon ?? null,
+    sliderMin: q.sliderMin ?? 0,
+    sliderMax: q.sliderMax ?? 100,
+    sliderStep: q.sliderStep ?? 1,
     multiSelect: q.multiSelect ?? false,
     options: q.options.map((o, i) => ({
       key: o.id,
@@ -258,6 +272,7 @@ export function buildPayload(v: FormValues) {
         : null,
     // Only with a media to wait for; the server also falls back when its length is unknown.
     timerAfterMedia: mediaHasSound(v.media) && v.timerAfterMedia,
+    showLeaderboard: v.showLeaderboard,
     // 'none' is a poll's: a restored draft may still carry it after a change of type.
     pointsMode:
       v.type === 'poll'
@@ -318,6 +333,15 @@ export function buildPayload(v: FormValues) {
       ...base,
       numericValue: v.numericValue ?? undefined,
       numericTolerance: v.numericTolerance == null ? undefined : Math.max(0, v.numericTolerance),
+    };
+  }
+  if (v.type === 'slider') {
+    return {
+      ...base,
+      numericValue: v.numericValue ?? undefined,
+      sliderMin: v.sliderMin ?? undefined,
+      sliderMax: v.sliderMax ?? undefined,
+      sliderStep: v.sliderStep ?? undefined,
     };
   }
   if (v.type === 'map_pin') {

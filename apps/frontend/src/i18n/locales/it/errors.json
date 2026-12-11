@@ -149,6 +149,11 @@
     "map_pin": {
       "not_allowed": "Solo una domanda con puntina sulla mappa ha un luogo obiettivo.",
       "target_required": "Fai clic sulla mappa per fissare l'obiettivo."
+    },
+    "slider": {
+      "not_allowed": "Solo una domanda a cursore ha un intervallo.",
+      "range": "Imposta un minimo sotto il massimo e un passo sopra 0.",
+      "target": "Imposta un obiettivo dentro l’intervallo."
     }
   },
   "validation": "Alcuni campi non sono validi.",

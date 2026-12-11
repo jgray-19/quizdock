@@ -61,6 +61,7 @@ export type QuizDetailDtoQuestionsItem = {
   /** @nullable */
   hint: QuizDetailDtoQuestionsItemHint;
   timerAfterMedia: boolean;
+  showLeaderboard: boolean;
   pointsMode: QuizDetailDtoQuestionsItemPointsMode;
   scoring: QuizDetailDtoQuestionsItemScoring;
   /** @nullable */
@@ -71,6 +72,12 @@ export type QuizDetailDtoQuestionsItem = {
   mapLat: number | null;
   /** @nullable */
   mapLon: number | null;
+  /** @nullable */
+  sliderMin: number | null;
+  /** @nullable */
+  sliderMax: number | null;
+  /** @nullable */
+  sliderStep: number | null;
   multiSelect: boolean;
   options: QuizDetailDtoQuestionsItemOptionsItem[];
   acceptedAnswers: QuizDetailDtoQuestionsItemAcceptedAnswersItem[];

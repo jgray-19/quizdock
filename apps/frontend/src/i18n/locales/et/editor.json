@@ -37,14 +37,27 @@
     "mapPinSearch": "Koha nimi või laius, pikkus",
     "mapPinFind": "Otsi",
     "mapPinNotFound": "Ei leitud.",
+    "sliderLegend": "Liugur",
+    "sliderMinLabel": "Miinimum",
+    "sliderMaxLabel": "Maksimum",
+    "sliderStepLabel": "Samm",
+    "sliderTargetLabel": "Sihtmärk",
+    "showLeaderboardLabel": "Näita edetabelit pärast seda küsimust",
+    "showLeaderboardHint": "Väljas: järgmine samm tuleb kohe pärast vastust.",
     "scoring": {
       "map_pin": {
+        "standard": "Kauguse järgi"
+      },
+      "slider": {
         "standard": "Kauguse järgi"
       }
     },
     "scoringHelp": {
       "map_pin": {
         "standard": "Punktid vähenevad kaugusega: täispunktid sihtkohas, umbes kolmandik 1500 km juures. Kiiruseboonust pole."
+      },
+      "slider": {
+        "standard": "Punktid vähenevad kaugusega: kõik sihtmärgil, umbes kolmandik kümnendiku vahemiku kaugusel. Kiiruseboonust pole."
       }
     }
   },
@@ -96,9 +109,11 @@
     }
   },
   "questionType": {
-    "map_pin": "Kaardinõel"
+    "map_pin": "Kaardinõel",
+    "slider": "Liugur"
   },
   "questionTypeHelp": {
-    "map_pin": "Mängijad panevad nõela kohanimedeta kaardile; punktid vähenevad kaugusega sihtkohast."
+    "map_pin": "Mängijad panevad nõela kohanimedeta kaardile; punktid vähenevad kaugusega sihtkohast.",
+    "slider": "Mängijad valivad liuguril arvu või sisestavad selle; punktid vähenevad kaugusega sihtmärgist."
   }
 }

@@ -315,7 +315,7 @@ describe('EditorPage', () => {
     const dialog = await screen.findByRole('dialog');
     expect(within(dialog).getByText('1 étape à finir avant de publier')).toBeInTheDocument();
     expect(within(dialog).getByText('Ajoutez au moins 2 réponses.')).toBeInTheDocument();
-    expect(within(dialog).getByText('Cochez la bonne réponse.')).toBeInTheDocument();
+    expect(within(dialog).getByText('Cochez au moins une bonne réponse.')).toBeInTheDocument();
     // Nothing was sent: the list says what to do first.
     expect(fetchMock.mock.calls.some(([url]) => String(url).includes('/status'))).toBe(false);
     // The unfinished step says so in the list too.

@@ -10,7 +10,8 @@
     "ordering": "Reihenfolge",
     "poll": "Umfrage",
     "image_choice": "Bildauswahl",
-    "map_pin": "Kartenpin"
+    "map_pin": "Kartenpin",
+    "slider": "Schieberegler"
   },
   "header": {
     "history": "Verlauf",
@@ -331,6 +332,9 @@
       },
       "map_pin": {
         "standard": "Nach Entfernung"
+      },
+      "slider": {
+        "standard": "Nach Abstand"
       }
     },
     "scoringHelp": {
@@ -356,6 +360,9 @@
       },
       "map_pin": {
         "standard": "Die Punkte sinken mit der Entfernung: volle Punktzahl am Ziel, etwa ein Drittel bei 1500 km. Kein Tempobonus."
+      },
+      "slider": {
+        "standard": "Die Punkte sinken mit dem Abstand: alles auf dem Ziel, etwa ein Drittel bei einem Zehntel des Bereichs. Kein Tempobonus."
       }
     },
     "removeOptionConfirm": {
@@ -367,6 +374,8 @@
     "titleAdd": "Neue Frage",
     "stretchedTime": "Das Medium dauert {{media}} s: Die Frage dauert {{total}} s (Ende des Mediums + {{tail}} s Pause des Quiz).",
     "listenFirstLabel": "Timer starten, wenn das Medium endet",
+    "showLeaderboardLabel": "Rangliste nach dieser Frage zeigen",
+    "showLeaderboardHint": "Aus: Der nächste Schritt folgt direkt auf die Antwort.",
     "listenFirstHint": "Erst zuhören, dann antworten: Niemand kann antworten, während das Audio oder das Video läuft, und alle haben danach die volle Zeit zum Nachdenken.",
     "listenFirstTime": "Das Medium läuft {{media}} s, dann beginnen die {{time}} s zum Antworten.",
     "promptImageNotice": "Dieses Bild im Fragetext wäre besser in den Medien der Frage aufgehoben: auf jedem Bildschirm gerahmt, auf Handys zoombar, vorab geladen.",
@@ -422,7 +431,12 @@
     "mapPinHelp": "Klicke auf die Karte, um den gesuchten Ort zu setzen.",
     "mapPinSearch": "Ortsname oder Breite, Länge",
     "mapPinFind": "Suchen",
-    "mapPinNotFound": "Nicht gefunden."
+    "mapPinNotFound": "Nicht gefunden.",
+    "sliderLegend": "Schieberegler",
+    "sliderMinLabel": "Minimum",
+    "sliderMaxLabel": "Maximum",
+    "sliderStepLabel": "Schrittweite",
+    "sliderTargetLabel": "Ziel"
   },
   "timeline": {
     "legend": "Zeitleiste",
@@ -721,7 +735,8 @@
     "ordering": "Die teilnehmende Person bringt die Antwortmöglichkeiten in die durch die Positionen (#) festgelegte Reihenfolge. Alles oder nichts.",
     "poll": "Nur Meinung: keine richtige Antwort, keine Punkte; die Verteilung wird bei der Auflösung gezeigt.",
     "image_choice": "Die Antworten sind Bilder, 2 oder 4, jedes mit seiner Farbe und Form. Ein richtiges Bild oder mehrere, wenn eingestellt; gewertet wie eine Auswahl mit einer oder mehreren Antworten.",
-    "map_pin": "Die Spieler setzen einen Pin auf eine Karte ohne Ortsnamen; die Punkte sinken mit der Entfernung zum Ziel."
+    "map_pin": "Die Spieler setzen einen Pin auf eine Karte ohne Ortsnamen; die Punkte sinken mit der Entfernung zum Ziel.",
+    "slider": "Die Spieler wählen eine Zahl auf einem Regler oder tippen sie; die Punkte sinken mit dem Abstand zum Ziel."
   },
   "sessions": {
     "running_one": "{{count}} Raum spielt es gerade",

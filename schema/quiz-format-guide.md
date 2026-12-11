@@ -31,7 +31,7 @@ Every question:
 
 `type`, and what each one asks for:
 
-- `single_choice` — one correct answer. 2 to 8 options, exactly one with `"isCorrect": true`.
+- `single_choice` — the player picks one answer. 2 to 8 options, at least one with `"isCorrect": true` (any of them scores).
 - `multiple_choice` — several correct answers. 2 to 8 options, at least one with `"isCorrect": true`.
 - `true_false` — true or false. Exactly 2 options, "True" then "False" written in the quiz's language, exactly one with `"isCorrect": true`.
 - `text_input` — the player types the answer. No `options`; `acceptedAnswers` lists the accepted spellings (case and accents are ignored when comparing).
@@ -39,6 +39,7 @@ Every question:
 - `ordering` — answers to put in order (a puzzle). 2 to 8 options, in any display order, each with `correctOrderIndex`: its place in the right order, counted from 0, each place used once.
 - `poll` — a survey, no correct answer and no points. 2 to 8 options, none with `isCorrect`.
 - `map_pin` — players drop a pin on a world map without place names; points fall with the distance (`exp(-km / 1500)`). No `options`; `mapLat`, `mapLon` are the target in degrees.
+- `slider` — the player picks a number on a slider or types it; points fall with the distance (`exp(-|d| / (0.1 × (max − min)))`), no speed bonus. No `options`; `sliderMin`, `sliderMax`, `sliderStep` set the slider, `numericValue` is the target inside it.
 
 - `acceptedAnswers` — 1 to 200 characters each, at most 20 (plain strings).
 - `numericTolerance` — 0 or more.
@@ -78,7 +79,7 @@ QuizDock. Never write these fields (a zipped export carries them, with its files
 
 - the file: `media`, `theme`;
 - `quiz`: `feedbackEnabled`, `mediaTailS`, `loudnessTargetLufs`, `audioTarget`, `cover`, `slug`, `namespace`, `revision`, `updatedAt`, `domain`, `tags`, `license`;
-- a question: `media`, `audio`, `backgroundImage`, `backgroundGradient`, `background`, `textTone`, `textOutline`, `revealDelayS`, `audioTarget`, `waveformSize`, `mediaPosition`, `mediaStyle`, `hint`, `timerAfterMedia`, `multiSelect`;
+- a question: `media`, `audio`, `backgroundImage`, `backgroundGradient`, `background`, `textTone`, `textOutline`, `revealDelayS`, `audioTarget`, `waveformSize`, `mediaPosition`, `mediaStyle`, `hint`, `timerAfterMedia`, `showLeaderboard`, `multiSelect`;
 - an option: `media`, `alt`;
 - a slide: `backgroundImage`, `backgroundGradient`, `background`, `textTone`, `textOutline`, `image`, `video`, `mediaPosition`, `mediaStyle`, `videoLoop`, `videoSound`, `audio`, `waveformSize`, `audioTarget`, `displayDelayS`; block types `image`, `media`, `columns`;
 - Markdown images (`![…](…)`) anywhere.
@@ -280,6 +281,15 @@ draft to finish in the editor.
       "prompt": "Where is CERN?",
       "mapLat": 46.2338,
       "mapLon": 6.047
+    },
+    {
+      "kind": "question",
+      "type": "slider",
+      "prompt": "How long is the LHC, in km?",
+      "sliderMin": 0,
+      "sliderMax": 100,
+      "sliderStep": 0.1,
+      "numericValue": 26.7
     }
   ]
 }

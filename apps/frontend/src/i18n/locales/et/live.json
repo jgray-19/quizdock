@@ -20,7 +20,8 @@
     "types": {
       "text_input": "Tekst",
       "numeric": "Numbriline",
-      "map_pin": "Kaardinõel"
+      "map_pin": "Kaardinõel",
+      "slider": "Liugur"
     },
     "columnReady": "Valmis",
     "participantReady": "Valmis",
@@ -53,7 +54,8 @@
     "leaveConfirmTitle": "Kas lahkud ooteruumist?"
   },
   "rules": {
-    "map_pin": "Pane kaardile nõel — mida lähemal, seda rohkem punkte."
+    "map_pin": "Pane kaardile nõel — mida lähemal, seda rohkem punkte.",
+    "slider": "Vali liuguril arv või sisesta see — mida lähemal, seda rohkem punkte."
   },
   "reveal": {
     "pinDistance": "Sinu nõel: {{km}} km kaugusel"

@@ -147,6 +147,11 @@
     "map_pin": {
       "not_allowed": "只有地圖標記題才有目標地點。",
       "target_required": "點擊地圖設定目標。"
+    },
+    "slider": {
+      "not_allowed": "只有滑桿題才有範圍。",
+      "range": "請將最小值設得小於最大值，間距大於 0。",
+      "target": "請將目標設在範圍內。"
     }
   },
   "validation": "部分欄位無效。",

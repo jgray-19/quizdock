@@ -121,6 +121,17 @@ describe('gradeAnswer', () => {
     expect(gradeAnswer(q, ['x'])).toBe(false); // mauvais type
   });
 
+  it('single_choice with several right options: any one of them scores in full', () => {
+    const a = opt({ isCorrect: true });
+    const b = opt({ isCorrect: true });
+    const bad = opt();
+    const q = question({ type: QuestionType.SingleChoice, options: [a, b, bad] });
+    expect(creditFor(q, a.id)).toBe(1);
+    expect(creditFor(q, b.id)).toBe(1);
+    expect(creditFor(q, bad.id)).toBe(0);
+    expect(creditFor(q, [a.id, b.id])).toBe(0);
+  });
+
   it('true_false : 1 parmi 2', () => {
     const vrai = opt({ isCorrect: true });
     const faux = opt();
@@ -514,5 +525,33 @@ describe('map pin', () => {
       scoreAnswer({ question: pinQ(), answer: 'Geneva', tMs: 0, prevStreak: 2 }),
     ).toMatchObject({ points: 0, newStreak: 0 });
     expect(creditFor(pinQ({ mapLat: null }), '46.2338,6.047')).toBe(0);
+  });
+});
+
+describe('slider', () => {
+  const RANGE = { min: 0, max: 200, step: 1 };
+  const sliderQ = (over: Partial<SnapshotQuestion> = {}) =>
+    question({ type: QuestionType.Slider, numericValue: 120, slider: RANGE, ...over });
+
+  it('gives the full points on the target, whatever the speed', () => {
+    const r = scoreAnswer({ question: sliderQ(), answer: 120, tMs: 19_000, prevStreak: 2 });
+    expect(r).toMatchObject({ correct: true, points: 1000 + streakBonus(3), newStreak: 3 });
+  });
+
+  it('gives exp(-d / (0.1 * range)) of the points off the target, streak untouched', () => {
+    // 20 off on a range of 200: 1/e of the points, at any speed.
+    const r = scoreAnswer({ question: sliderQ(), answer: 140, tMs: 19_000, prevStreak: 2 });
+    expect(r.points).toBe(Math.round(1000 * Math.exp(-1)));
+    expect(r.points).toBe(368);
+    expect(r).toMatchObject({ correct: false, newStreak: 2 });
+    expect(scoreAnswer({ question: sliderQ(), answer: 70, tMs: 0, prevStreak: 0 }).points).toBe(
+      Math.round(1000 * Math.exp(-2.5)),
+    );
+  });
+
+  it('gives nothing for a non-number, or without a target or range', () => {
+    expect(creditFor(sliderQ(), '120')).toBe(0);
+    expect(creditFor(sliderQ({ numericValue: null }), 120)).toBe(0);
+    expect(creditFor(sliderQ({ slider: undefined }), 120)).toBe(0);
   });
 });

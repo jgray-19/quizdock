@@ -54,7 +54,7 @@ describe('text-only validation', () => {
     const result = validateTextQuiz(JSON.stringify(input));
     expect(result).toMatchObject({ valid: true, errors: [] });
     expect(result.warnings).toEqual([
-      { code: 'question.options.one_correct', item: 1, field: 'options' },
+      { code: 'question.options.some_correct', item: 1, field: 'options' },
       { code: 'slide.empty', item: 2, field: 'blocks' },
     ]);
     expect(fromBundle(quizBundleSchema.parse(input), () => '')).toMatchObject({

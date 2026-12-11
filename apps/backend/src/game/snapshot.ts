@@ -171,6 +171,7 @@ export function buildSnapshot(
               readDelayMs() - MEDIA_LEAD_MS,
             ),
         timerAfterMedia: listensFirst,
+        showLeaderboard: q.showLeaderboard,
         ...hintOf(q.hint, hintMedia, quiz.loudnessTargetLufs, quiz.mediaTailS),
         revealDelayS: q.revealDelayS ?? null,
         audioTarget: q.audioTarget ?? null,
@@ -180,6 +181,12 @@ export function buildSnapshot(
         numericValue: q.numericValue === null ? null : Number(q.numericValue),
         numericTolerance: q.numericTolerance === null ? null : Number(q.numericTolerance),
         ...(q.type === 'map_pin' ? { mapLat: q.mapLat, mapLon: q.mapLon } : {}),
+        ...(q.type === 'slider' &&
+        q.sliderMin != null &&
+        q.sliderMax != null &&
+        q.sliderStep != null
+          ? { slider: { min: q.sliderMin, max: q.sliderMax, step: q.sliderStep } }
+          : {}),
         acceptedAnswersNormalized: q.acceptedAnswers.map((a) => a.normalized),
         ...(q.multiSelect ? { multiSelect: true } : {}),
         options: q.options.map((o) => ({
@@ -392,6 +399,7 @@ export function buildQuestionStart(
       : {}),
     options,
     ...(question.multiSelect ? { multiSelect: true } : {}),
+    ...(question.slider ? { slider: question.slider } : {}),
     timeLimitS: question.timeLimitS,
     basePoints: question.basePoints,
     scoring: question.scoring ?? 'standard',

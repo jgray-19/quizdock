@@ -47,6 +47,7 @@ export const questionSchema = z.object({
     'poll',
     'image_choice',
     'map_pin',
+    'slider',
   ]),
   prompt: z.string(),
   media: questionMediaSchema,
@@ -66,6 +67,8 @@ export const questionSchema = z.object({
   hint: questionHintSchema.nullable(),
   /** The timer starts when the media ends. */
   timerAfterMedia: z.boolean(),
+  /** The quiz's standings follow its reveal. */
+  showLeaderboard: z.boolean(),
   pointsMode: z.enum(['standard', 'double', 'none', 'fixed']),
   scoring: z.enum(['standard', 'closest', 'partial', 'lenient']),
   numericValue: z.string().nullable(),
@@ -73,6 +76,10 @@ export const questionSchema = z.object({
   /** map_pin: the target place, in degrees. */
   mapLat: z.number().nullable(),
   mapLon: z.number().nullable(),
+  /** slider: its range and step; the target is `numericValue`. */
+  sliderMin: z.number().nullable(),
+  sliderMax: z.number().nullable(),
+  sliderStep: z.number().nullable(),
   /** image_choice: several pictures may be right. */
   multiSelect: z.boolean(),
   options: z.array(answerOptionSchema),

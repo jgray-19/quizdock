@@ -149,6 +149,11 @@
     "map_pin": {
       "not_allowed": "Solo una pregunta de chincheta en mapa lleva un lugar objetivo.",
       "target_required": "Haz clic en el mapa para fijar el objetivo."
+    },
+    "slider": {
+      "not_allowed": "Solo una pregunta de deslizador tiene un rango.",
+      "range": "Pon un mínimo menor que el máximo y un paso mayor que 0.",
+      "target": "Pon un objetivo dentro del rango."
     }
   },
   "validation": "Algunos campos no son válidos.",

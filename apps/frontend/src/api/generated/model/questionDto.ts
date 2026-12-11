@@ -61,6 +61,7 @@ export interface QuestionDto {
   /** @nullable */
   hint: QuestionDtoHint;
   timerAfterMedia: boolean;
+  showLeaderboard: boolean;
   pointsMode: QuestionDtoPointsMode;
   scoring: QuestionDtoScoring;
   /** @nullable */
@@ -71,6 +72,12 @@ export interface QuestionDto {
   mapLat: number | null;
   /** @nullable */
   mapLon: number | null;
+  /** @nullable */
+  sliderMin: number | null;
+  /** @nullable */
+  sliderMax: number | null;
+  /** @nullable */
+  sliderStep: number | null;
   multiSelect: boolean;
   options: QuestionDtoOptionsItem[];
   acceptedAnswers: QuestionDtoAcceptedAnswersItem[];

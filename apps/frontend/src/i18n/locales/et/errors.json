@@ -3,6 +3,11 @@
     "map_pin": {
       "not_allowed": "Sihtkoht on ainult kaardinõela küsimusel.",
       "target_required": "Klõpsa kaardil, et määrata sihtkoht."
+    },
+    "slider": {
+      "not_allowed": "Vahemik on ainult liuguriküsimusel.",
+      "range": "Määra miinimum alla maksimumi ja samm üle 0.",
+      "target": "Määra sihtmärk vahemiku sisse."
     }
   }
 }

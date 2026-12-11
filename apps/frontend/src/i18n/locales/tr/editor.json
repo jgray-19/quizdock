@@ -10,7 +10,8 @@
     "ordering": "Sıralama",
     "poll": "Anket",
     "image_choice": "Resim seçimi",
-    "map_pin": "Haritada iğne"
+    "map_pin": "Haritada iğne",
+    "slider": "Kaydırıcı"
   },
   "header": {
     "history": "Geçmiş",
@@ -331,6 +332,9 @@
       },
       "map_pin": {
         "standard": "Mesafeye göre"
+      },
+      "slider": {
+        "standard": "Uzaklığa göre"
       }
     },
     "scoringHelp": {
@@ -356,6 +360,9 @@
       },
       "map_pin": {
         "standard": "Puanlar mesafeyle azalır: hedefte tam puan, 1500 km'de yaklaşık üçte bir. Hız bonusu yok."
+      },
+      "slider": {
+        "standard": "Puan uzaklıkla azalır: hedefte tam puan, aralığın onda biri uzakta yaklaşık üçte bir. Hız bonusu yok."
       }
     },
     "removeOptionConfirm": {
@@ -367,6 +374,8 @@
     "titleAdd": "Yeni soru",
     "stretchedTime": "Medya {{media}} sn sürer; soru toplam {{total}} sn açık kalır (medya süresi + {{tail}} sn duraklama).",
     "listenFirstLabel": "Medya bittiğinde zamanlayıcıyı başlat",
+    "showLeaderboardLabel": "Bu sorudan sonra sıralamayı göster",
+    "showLeaderboardHint": "Kapalı: sonraki adım doğrudan cevabın ardından gelir.",
     "listenFirstHint": "Önce dinleyin, sonra cevaplayın: Ses veya video oynatılırken kimse cevap veremez ve daha sonra herkesin düşünmek için tam zamanı olur.",
     "listenFirstTime": "Medya {{media}} sn oynatılır, ardından {{time}} sn yanıtlama süresi başlar.",
     "promptImageNotice": "Soru metnindeki görseli soru medyasına taşımanız daha iyi olur. Böylece her ekranda uygun boyutta gösterilir, telefonda yakınlaştırılabilir ve önceden yüklenir.",
@@ -420,7 +429,12 @@
     "mapPinHelp": "Bulunacak yeri belirlemek için haritaya tıklayın.",
     "mapPinSearch": "Yer adı veya enlem, boylam",
     "mapPinFind": "Bul",
-    "mapPinNotFound": "Bulunamadı."
+    "mapPinNotFound": "Bulunamadı.",
+    "sliderLegend": "Kaydırıcı",
+    "sliderMinLabel": "En az",
+    "sliderMaxLabel": "En çok",
+    "sliderStepLabel": "Adım",
+    "sliderTargetLabel": "Hedef"
   },
   "timeline": {
     "legend": "Zaman çizelgesi",
@@ -719,7 +733,8 @@
     "ordering": "Katılımcı, seçenekleri konumlara (#) göre belirlenen sıraya göre sıralar. Ya hep ya hiç.",
     "poll": "Yalnızca görüş: doğru cevap yok, puan yok; dağıtım, gösterimde gösterilmektedir.",
     "image_choice": "Cevaplar, her biri kendi rengine ve şekline sahip 2 veya 4 resimdir. Bir doğru resim veya ayarlandığında birkaç tane; tek veya çoktan seçmeli olarak puanlanmıştır.",
-    "map_pin": "Oyuncular yer adları olmayan bir haritaya iğne bırakır; puanlar hedefe olan mesafeyle azalır."
+    "map_pin": "Oyuncular yer adları olmayan bir haritaya iğne bırakır; puanlar hedefe olan mesafeyle azalır.",
+    "slider": "Oyuncular kaydırıcıda bir sayı seçer ya da yazar; puan hedefe uzaklıkla azalır."
   },
   "sessions": {
     "running_one": "{{count}} oda bunu oynuyor",
