@@ -179,6 +179,7 @@ export function buildSnapshot(
         scoring: q.scoring as QuestionScoring,
         numericValue: q.numericValue === null ? null : Number(q.numericValue),
         numericTolerance: q.numericTolerance === null ? null : Number(q.numericTolerance),
+        ...(q.type === 'map_pin' ? { mapLat: q.mapLat, mapLon: q.mapLon } : {}),
         acceptedAnswersNormalized: q.acceptedAnswers.map((a) => a.normalized),
         ...(q.multiSelect ? { multiSelect: true } : {}),
         options: q.options.map((o) => ({

@@ -10,6 +10,7 @@ import {
   type MediaStyle,
   type WaveformSize,
   basePointsFor,
+  formatPin,
   normalizeAnswer,
   type ThemeValues,
 } from '@quiz-dock/contracts';
@@ -161,7 +162,11 @@ function revealOf(
   q: QuizDetailDtoQuestionsItem,
   live: QuestionStartPayload,
 ): QuestionRevealPayload {
-  const byOption = q.type !== 'ordering' && q.type !== 'numeric' && q.type !== 'text_input';
+  const byOption =
+    q.type !== 'ordering' &&
+    q.type !== 'numeric' &&
+    q.type !== 'text_input' &&
+    q.type !== 'map_pin';
   const reveal: QuestionRevealPayload = {
     distribution: byOption
       ? Object.fromEntries((live.options ?? []).map((o) => [o.id, 0]))
@@ -174,6 +179,10 @@ function revealOf(
       .map((o) => o.id);
   } else if (q.type === 'numeric') {
     if (q.numericValue != null) reveal.correctValue = Number(q.numericValue);
+  } else if (q.type === 'map_pin') {
+    if (q.mapLat != null && q.mapLon != null) {
+      reveal.correctValue = formatPin({ lat: q.mapLat, lon: q.mapLon });
+    }
   } else if (q.type === 'text_input') {
     reveal.correctValue = q.acceptedAnswers.map((a) => a.normalized || normalizeAnswer(a.text));
   } else if (q.type !== 'poll') {

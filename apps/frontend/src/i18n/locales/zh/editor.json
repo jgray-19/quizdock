@@ -9,7 +9,8 @@
     "numeric": "数字",
     "ordering": "排序",
     "poll": "投票",
-    "image_choice": "图片选择"
+    "image_choice": "图片选择",
+    "map_pin": "地图标记"
   },
   "header": {
     "history": "历史",
@@ -327,6 +328,9 @@
       "image_choice": {
         "standard": "全对才得分",
         "partial": "部分得分"
+      },
+      "map_pin": {
+        "standard": "按距离"
       }
     },
     "scoringHelp": {
@@ -349,6 +353,9 @@
       "image_choice": {
         "standard": "全对才得分：勾选所有正确图片，且不勾选错误图片。",
         "partial": "部分得分（多张正确图片）：每勾对一项得相应分数，每勾错一项抵消一项。"
+      },
+      "map_pin": {
+        "standard": "得分随距离降低：在目标处得满分，1500 公里处约为三分之一。无速度加分。"
       }
     },
     "removeOptionConfirm": {
@@ -410,7 +417,9 @@
       "alone": "仅媒体"
     },
     "revealDelayAutoValue": "自动（{{seconds}} 秒）",
-    "timingSummary": "{{time}} 秒"
+    "timingSummary": "{{time}} 秒",
+    "mapPinLegend": "目标",
+    "mapPinHelp": "点击地图设置要找的地点。"
   },
   "timeline": {
     "legend": "时间轴",
@@ -708,7 +717,8 @@
     "numeric": "参与者输入数字；在目标值 ± 容差范围内即正确。",
     "ordering": "参与者按位置 (#) 定义的顺序排列选项。全对才得分。",
     "poll": "仅收集意见：没有正确答案，不计分；揭晓时显示分布。",
-    "image_choice": "答案是图片，2 张或 4 张，每张有自己的颜色和形状。一张正确图片，或设置后多张；按单选或多选计分。"
+    "image_choice": "答案是图片，2 张或 4 张，每张有自己的颜色和形状。一张正确图片，或设置后多张；按单选或多选计分。",
+    "map_pin": "玩家在没有地名的地图上放置标记；离目标越远，得分越低。"
   },
   "sessions": {
     "running_one": "{{count}} 个房间正在进行",

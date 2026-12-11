@@ -143,7 +143,11 @@
     },
     "hint_empty": "提示需要文字或圖片。",
     "hint_two_visuals": "提示只能顯示圖片或影片，不能兩者都有。",
-    "hint_two_sounds": "提示的影片自帶聲音：不能再加其他音訊。"
+    "hint_two_sounds": "提示的影片自帶聲音：不能再加其他音訊。",
+    "map_pin": {
+      "not_allowed": "只有地圖標記題才有目標地點。",
+      "target_required": "點擊地圖設定目標。"
+    }
   },
   "validation": "部分欄位無效。",
   "internal": "內部錯誤。",

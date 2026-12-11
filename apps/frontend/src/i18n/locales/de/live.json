@@ -97,7 +97,8 @@
       "numeric": "Zahl",
       "ordering": "Reihenfolge",
       "poll": "Umfrage",
-      "image_choice": "Bilder"
+      "image_choice": "Bilder",
+      "map_pin": "Kartenpin"
     },
     "reviewHint": "Diese Frage erneut zeigen",
     "tabs": {
@@ -439,7 +440,8 @@
     "closestTitle": "Nächstliegende Antworten",
     "closestDistance": "±{{distance}}",
     "yourPick": "Sie",
-    "yourAnswer": "Ihre Antwort:"
+    "yourAnswer": "Ihre Antwort:",
+    "pinDistance": "Dein Pin: {{km}} km entfernt"
   },
   "rating": {
     "thanks": "Danke für Ihre Bewertung 🙏",
@@ -477,7 +479,8 @@
     "fixed": "Feste Punkte",
     "image_choice": "Ein richtiges Bild — wählen Sie es.",
     "image_choice_multi": "Mehrere richtige Bilder — alle ankreuzen, dann absenden. Alles oder nichts.",
-    "image_choice_multi_partial": "Mehrere richtige Bilder — jedes richtige Kreuz zählt, jedes falsche hebt eines auf."
+    "image_choice_multi_partial": "Mehrere richtige Bilder — jedes richtige Kreuz zählt, jedes falsche hebt eines auf.",
+    "map_pin": "Setze einen Pin auf die Karte — je näher, desto mehr Punkte."
   },
   "preview": {
     "note": "Schreibgeschützte Vorschau dessen, was eine teilnehmende Person gerade sieht.",

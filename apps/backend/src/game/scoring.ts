@@ -1,5 +1,8 @@
 import {
   OPTIONS_MAX,
+  distanceKm,
+  mapPinShare,
+  parsePin,
   PointsMode,
   QuestionType,
   basePointsFor as basePointsOf,
@@ -130,6 +133,11 @@ export function creditFor(question: SnapshotQuestion, answer: AnswerValue): numb
       const tol = question.numericTolerance ?? 0;
       return Math.abs(answer - question.numericValue) <= tol ? 1 : 0;
     }
+    case QuestionType.MapPin: {
+      const pin = parsePin(answer);
+      const target = pinTarget(question);
+      return pin && target ? mapPinShare(distanceKm(pin, target)) : 0;
+    }
     default:
       // poll : collecte d'opinion, jamais « correct ».
       return 0;
@@ -143,6 +151,12 @@ export function creditFor(question: SnapshotQuestion, answer: AnswerValue): numb
 export function scoredAs(question: SnapshotQuestion): QuestionType {
   if (question.type !== QuestionType.ImageChoice) return question.type;
   return question.multiSelect ? QuestionType.MultipleChoice : QuestionType.SingleChoice;
+}
+
+/** A map pin question's target, null when it has none. */
+export function pinTarget(question: SnapshotQuestion): { lat: number; lon: number } | null {
+  const { mapLat, mapLon } = question;
+  return mapLat == null || mapLon == null ? null : { lat: mapLat, lon: mapLon };
 }
 
 /** Numeric `closest`: points are settled at reveal, once every answer is known. */
@@ -251,9 +265,9 @@ export function scoreAnswer(input: ScoreInput): ScoreResult {
   if (credit === 0) {
     return { correct: false, points: 0, newStreak: 0, credit };
   }
-  // `fixed`: full base points whatever the speed; else the usual time weighting.
+  // `fixed` and map pins: full base points whatever the speed; else the usual time weighting.
   const full =
-    question.pointsMode === PointsMode.Fixed
+    question.pointsMode === PointsMode.Fixed || question.type === QuestionType.MapPin
       ? question.basePoints
       : timePoints(question.basePoints, tMs / 1000, question.timeLimitS);
   // The hint takes its share of the question's points, never of the streak bonus.

@@ -145,7 +145,11 @@
     },
     "hint_empty": "Un indizio ha bisogno di un testo o di un'immagine.",
     "hint_two_visuals": "Un indizio mostra un'immagine o un video, non entrambi.",
-    "hint_two_sounds": "Il video di un indizio ha il suo suono: nessun altro audio con esso."
+    "hint_two_sounds": "Il video di un indizio ha il suo suono: nessun altro audio con esso.",
+    "map_pin": {
+      "not_allowed": "Solo una domanda con puntina sulla mappa ha un luogo obiettivo.",
+      "target_required": "Fai clic sulla mappa per fissare l'obiettivo."
+    }
   },
   "validation": "Alcuni campi non sono validi.",
   "internal": "Errore interno.",

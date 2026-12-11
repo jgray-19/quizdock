@@ -97,7 +97,8 @@
       "numeric": "Numeric",
       "ordering": "Order",
       "poll": "Poll",
-      "image_choice": "Pictures"
+      "image_choice": "Pictures",
+      "map_pin": "Map pin"
     },
     "reviewHint": "Show this question again",
     "tabs": {
@@ -439,7 +440,8 @@
     "closestTitle": "Closest answers",
     "closestDistance": "±{{distance}}",
     "yourPick": "you",
-    "yourAnswer": "Your answer:"
+    "yourAnswer": "Your answer:",
+    "pinDistance": "Your pin: {{km}} km away"
   },
   "rating": {
     "thanks": "Thanks for your feedback 🙏",
@@ -477,7 +479,8 @@
     "fixed": "Fixed points",
     "image_choice": "One right picture — pick it.",
     "image_choice_multi": "Several right pictures — tick them all, then submit. All or nothing.",
-    "image_choice_multi_partial": "Several right pictures — each right tick counts, each wrong one cancels one."
+    "image_choice_multi_partial": "Several right pictures — each right tick counts, each wrong one cancels one.",
+    "map_pin": "Drop a pin on the map — the closer, the more points."
   },
   "preview": {
     "note": "Read-only preview of what a participant sees right now.",

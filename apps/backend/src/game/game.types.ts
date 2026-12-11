@@ -73,6 +73,9 @@ export interface SnapshotQuestion {
   /** Cible numérique (type `numeric`) — secret serveur. */
   numericValue: number | null;
   numericTolerance: number | null;
+  /** map_pin target — server secret until reveal (absent in older snapshots). */
+  mapLat?: number | null;
+  mapLon?: number | null;
   /** Réponses acceptées **normalisées** (type `text_input`) — secret serveur. */
   acceptedAnswersNormalized: string[];
   /** image_choice: several pictures may be right (absent = one, older snapshots). */

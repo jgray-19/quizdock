@@ -1,6 +1,6 @@
-import { QuestionType } from '@quiz-dock/contracts';
+import { QuestionType, formatPin } from '@quiz-dock/contracts';
 import type { AnswerRecord, SnapshotQuestion } from './game.types';
-import { scoredAs } from './scoring';
+import { pinTarget, scoredAs } from './scoring';
 
 /** Partie **commune** d'un reveal (identique pour tous) — sans le résultat perso. */
 export interface RevealCommon {
@@ -51,6 +51,11 @@ export function buildRevealCommon(q: SnapshotQuestion, records: AnswerRecord[]):
     case QuestionType.TextInput:
       common.correctValue = q.acceptedAnswersNormalized;
       break;
+    case QuestionType.MapPin: {
+      const target = pinTarget(q);
+      if (target) common.correctValue = formatPin(target);
+      break;
+    }
     // poll : pas de bonne réponse.
   }
 

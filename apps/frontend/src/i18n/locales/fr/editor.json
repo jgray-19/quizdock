@@ -9,7 +9,8 @@
     "numeric": "Numérique",
     "ordering": "Remise en ordre",
     "poll": "Sondage",
-    "image_choice": "Choix en images"
+    "image_choice": "Choix en images",
+    "map_pin": "Épingle sur carte"
   },
   "header": {
     "history": "Historique",
@@ -331,6 +332,9 @@
       "image_choice": {
         "standard": "Tout ou rien",
         "partial": "Crédit partiel"
+      },
+      "map_pin": {
+        "standard": "Selon la distance"
       }
     },
     "scoringHelp": {
@@ -353,6 +357,9 @@
       "image_choice": {
         "standard": "Tout ou rien : toutes les bonnes images cochées, et aucune mauvaise.",
         "partial": "Crédit partiel (plusieurs bonnes images) : chaque bonne case rapporte sa part, chaque mauvaise en annule une."
+      },
+      "map_pin": {
+        "standard": "Les points baissent avec la distance : tous à la cible, environ un tiers à 1500 km. Pas de bonus de vitesse."
       }
     },
     "removeOptionConfirm": {
@@ -414,7 +421,9 @@
       "alone": "Média seul"
     },
     "revealDelayAutoValue": "auto ({{seconds}} s)",
-    "timingSummary": "{{time}} s"
+    "timingSummary": "{{time}} s",
+    "mapPinLegend": "Cible",
+    "mapPinHelp": "Cliquez sur la carte pour placer le lieu à trouver."
   },
   "timeline": {
     "legend": "Timeline",
@@ -713,7 +722,8 @@
     "numeric": "Le participant saisit un nombre ; bon s’il est à ± tolérance de la valeur cible.",
     "ordering": "Le participant remet les choix dans l’ordre défini par les positions (#). Tout ou rien.",
     "poll": "Recueil d’opinion : aucune bonne réponse, aucun point ; la répartition est affichée à la révélation.",
-    "image_choice": "Les réponses sont des images, 2 ou 4, chacune avec sa couleur et sa forme. Une seule bonne image, ou plusieurs si réglé ; noté comme un QCM à réponse unique ou multiple."
+    "image_choice": "Les réponses sont des images, 2 ou 4, chacune avec sa couleur et sa forme. Une seule bonne image, ou plusieurs si réglé ; noté comme un QCM à réponse unique ou multiple.",
+    "map_pin": "Les joueurs posent une épingle sur une carte sans noms de lieux ; les points baissent avec la distance à la cible."
   },
   "sessions": {
     "running_one": "{{count}} salon le joue",

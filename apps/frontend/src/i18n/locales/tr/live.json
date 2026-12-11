@@ -97,7 +97,8 @@
       "numeric": "Sayısal",
       "ordering": "Sıralama",
       "poll": "Anket",
-      "image_choice": "Görseller"
+      "image_choice": "Görseller",
+      "map_pin": "Haritada iğne"
     },
     "reviewHint": "Bu soruyu tekrar göster",
     "tabs": {
@@ -439,7 +440,8 @@
     "closestTitle": "En yakın cevaplar",
     "closestDistance": "±{{distance}}",
     "yourPick": "sen",
-    "yourAnswer": "Cevabınız:"
+    "yourAnswer": "Cevabınız:",
+    "pinDistance": "İğneniz: {{km}} km uzakta"
   },
   "rating": {
     "thanks": "Geri bildiriminiz için teşekkürler 🙏",
@@ -477,7 +479,8 @@
     "fixed": "Sabit puan",
     "image_choice": "Bir doğru resim; onu seçin.",
     "image_choice_multi": "Birkaç doğru resim; hepsini işaretleyin ve gönderin. Ya hep ya hiç.",
-    "image_choice_multi_partial": "Birden fazla doğru görsel var; her doğru seçim puan kazandırır, her yanlış seçim bir doğruyu götürür."
+    "image_choice_multi_partial": "Birden fazla doğru görsel var; her doğru seçim puan kazandırır, her yanlış seçim bir doğruyu götürür.",
+    "map_pin": "Haritaya bir iğne bırakın — ne kadar yakınsa o kadar çok puan."
   },
   "preview": {
     "note": "Bir katılımcının şu anda gördüklerinin salt okunur önizlemesi.",

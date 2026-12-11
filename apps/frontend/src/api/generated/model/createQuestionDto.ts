@@ -67,6 +67,16 @@ export interface CreateQuestionDto {
   numericValue?: number;
   /** @minimum 0 */
   numericTolerance?: number;
+  /**
+     * @minimum -90
+     * @maximum 90
+     */
+  mapLat?: number;
+  /**
+     * @minimum -180
+     * @maximum 180
+     */
+  mapLon?: number;
   multiSelect?: boolean;
   /** @maxItems 8 */
   options?: CreateQuestionDtoOptionsItem[];

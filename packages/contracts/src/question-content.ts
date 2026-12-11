@@ -31,6 +31,7 @@ export const QUESTION_TYPES = [
   'ordering',
   'poll',
   'image_choice',
+  'map_pin',
 ] as const;
 /** A type of question by its name (the `QuestionType` enum holds the same values). */
 export type QuestionTypeName = (typeof QUESTION_TYPES)[number];
@@ -100,6 +101,7 @@ export const QUESTION_TYPE_INFO: Record<QuestionTypeName, { timeLimitS: number; 
   ordering: { timeLimitS: 20, icon: 'arrow-down-wide-narrow' },
   poll: { timeLimitS: 20, icon: 'bar-chart-3' },
   image_choice: { timeLimitS: 20, icon: 'layout-grid' },
+  map_pin: { timeLimitS: 30, icon: 'map-pin' },
 };
 
 /** The answer time a new question of each type starts from (see {@link QUESTION_TYPE_INFO}). */
@@ -182,6 +184,7 @@ export const SCORING_BY_TYPE: Record<QuestionTypeName, readonly Scoring[]> = {
   poll: [],
   // `partial` only with several right pictures.
   image_choice: ['partial'],
+  map_pin: [],
 };
 
 /** The variants a question offers: an image choice gives partial credit only with several right pictures. */
@@ -255,6 +258,9 @@ export const questionContentSchema = z
     scoring: z.enum(SCORINGS).default('standard'),
     numericValue: z.number().optional(),
     numericTolerance: z.number().min(0).optional(),
+    // map_pin: the target place.
+    mapLat: z.number().min(-90).max(90).optional(),
+    mapLon: z.number().min(-180).max(180).optional(),
     // image_choice: several pictures may be right.
     multiSelect: z.boolean().default(false),
     options: z.array(optionInputSchema).max(OPTIONS_MAX).default([]),
@@ -278,6 +284,9 @@ export const questionContentSchema = z
     }
     if (d.type !== 'numeric' && (d.numericValue != null || d.numericTolerance != null)) {
       add({ message: 'question.numeric.not_allowed', path: ['numericValue'] });
+    }
+    if (d.type !== 'map_pin' && (d.mapLat != null || d.mapLon != null)) {
+      add({ message: 'question.map_pin.not_allowed', path: ['mapLat'] });
     }
     if (d.type !== 'image_choice' && d.multiSelect) {
       add({ message: 'question.multi_select.not_allowed', path: ['multiSelect'] });
@@ -321,6 +330,8 @@ export interface QuestionCompletenessInput {
   multiSelect?: boolean;
   numericValue?: number | null;
   numericTolerance?: number | null;
+  mapLat?: number | null;
+  mapLon?: number | null;
   options?: {
     text?: string | null;
     mediaId?: string | null;
@@ -366,6 +377,11 @@ export function questionIssues(q: QuestionCompletenessInput): QuestionIssue[] {
       }
       if (q.numericTolerance == null) {
         miss({ code: 'question.numeric.tolerance_required', path: ['numericTolerance'] });
+      }
+      break;
+    case 'map_pin':
+      if (q.mapLat == null || q.mapLon == null) {
+        miss({ code: 'question.map_pin.target_required', path: ['mapLat'] });
       }
       break;
     case 'image_choice':

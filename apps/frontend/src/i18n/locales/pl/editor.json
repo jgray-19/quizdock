@@ -9,7 +9,8 @@
     "numeric": "Liczba",
     "ordering": "Kolejność",
     "poll": "Ankieta",
-    "image_choice": "Wybór obrazów"
+    "image_choice": "Wybór obrazów",
+    "map_pin": "Pinezka na mapie"
   },
   "header": {
     "history": "Historia",
@@ -335,6 +336,9 @@
       "image_choice": {
         "standard": "Wszystko albo nic",
         "partial": "Punkty częściowe"
+      },
+      "map_pin": {
+        "standard": "Według odległości"
       }
     },
     "scoringHelp": {
@@ -357,6 +361,9 @@
       "image_choice": {
         "standard": "Wszystko albo nic: zaznaczone wszystkie poprawne obrazy i żadnego błędnego.",
         "partial": "Punkty częściowe (kilka poprawnych obrazów): każde poprawne zaznaczenie daje swoją część, każde błędne anuluje jedno."
+      },
+      "map_pin": {
+        "standard": "Punkty maleją z odległością: pełne w celu, około jednej trzeciej przy 1500 km. Bez premii za szybkość."
       }
     },
     "removeOptionConfirm": {
@@ -418,7 +425,9 @@
       "alone": "Samo medium"
     },
     "revealDelayAutoValue": "auto ({{seconds}} s)",
-    "timingSummary": "{{time}} s"
+    "timingSummary": "{{time}} s",
+    "mapPinLegend": "Cel",
+    "mapPinHelp": "Kliknij mapę, aby ustawić miejsce do odnalezienia."
   },
   "timeline": {
     "legend": "Oś czasu",
@@ -718,7 +727,8 @@
     "numeric": "Uczestnik wpisuje liczbę; poprawna, gdy mieści się w ± tolerancji od wartości docelowej.",
     "ordering": "Uczestnik układa warianty w kolejności wyznaczonej przez pozycje (#). Wszystko albo nic.",
     "poll": "Tylko opinia: bez poprawnej odpowiedzi, bez punktów; rozkład głosów jest pokazywany przy odsłonięciu.",
-    "image_choice": "Odpowiedziami są obrazy, 2 lub 4, każdy z własnym kolorem i kształtem. Jeden poprawny obraz albo kilka, jeśli tak ustawiono; punktowane jak wybór pojedynczy lub wielokrotny."
+    "image_choice": "Odpowiedziami są obrazy, 2 lub 4, każdy z własnym kolorem i kształtem. Jeden poprawny obraz albo kilka, jeśli tak ustawiono; punktowane jak wybór pojedynczy lub wielokrotny.",
+    "map_pin": "Gracze wbijają pinezkę w mapę bez nazw miejsc; punkty maleją wraz z odległością od celu."
   },
   "sessions": {
     "running_one": "Rozgrywa go {{count}} pokój",

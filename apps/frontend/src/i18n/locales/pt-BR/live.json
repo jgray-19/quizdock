@@ -1,1 +1,13 @@
-{}
+{
+  "control": {
+    "types": {
+      "map_pin": "Alfinete no mapa"
+    }
+  },
+  "rules": {
+    "map_pin": "Coloque um alfinete no mapa — quanto mais perto, mais pontos."
+  },
+  "reveal": {
+    "pinDistance": "Seu alfinete: a {{km}} km"
+  }
+}

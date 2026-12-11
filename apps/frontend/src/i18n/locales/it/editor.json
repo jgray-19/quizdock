@@ -9,7 +9,8 @@
     "numeric": "Numerica",
     "ordering": "Ordinamento",
     "poll": "Sondaggio",
-    "image_choice": "Scelta per immagini"
+    "image_choice": "Scelta per immagini",
+    "map_pin": "Puntina sulla mappa"
   },
   "header": {
     "history": "Storico",
@@ -331,6 +332,9 @@
       "image_choice": {
         "standard": "Tutto o niente",
         "partial": "Punteggio parziale"
+      },
+      "map_pin": {
+        "standard": "In base alla distanza"
       }
     },
     "scoringHelp": {
@@ -353,6 +357,9 @@
       "image_choice": {
         "standard": "Tutto o niente: tutte le immagini corrette spuntate, e nessuna errata.",
         "partial": "Punteggio parziale (più immagini corrette): ogni spunta corretta vale la sua parte, ogni spunta errata ne annulla una."
+      },
+      "map_pin": {
+        "standard": "I punti calano con la distanza: tutti sull'obiettivo, circa un terzo a 1500 km. Nessun bonus di velocità."
       }
     },
     "removeOptionConfirm": {
@@ -415,7 +422,9 @@
       "alone": "Solo media"
     },
     "revealDelayAutoValue": "auto ({{seconds}} s)",
-    "timingSummary": "{{time}} s"
+    "timingSummary": "{{time}} s",
+    "mapPinLegend": "Obiettivo",
+    "mapPinHelp": "Fai clic sulla mappa per fissare il luogo da trovare."
   },
   "timeline": {
     "legend": "Timeline",
@@ -714,7 +723,8 @@
     "numeric": "Il partecipante inserisce un numero; corretto se entro ± la tolleranza dal valore da trovare.",
     "ordering": "Il partecipante mette le scelte nell’ordine stabilito dalle posizioni (#). Tutto o niente.",
     "poll": "Solo opinioni: nessuna risposta corretta, nessun punto; la distribuzione viene mostrata alla rivelazione.",
-    "image_choice": "Le risposte sono immagini, 2 o 4, ciascuna con il suo colore e la sua forma. Una sola immagine corretta, o più se impostato; punteggio come per una scelta singola o multipla."
+    "image_choice": "Le risposte sono immagini, 2 o 4, ciascuna con il suo colore e la sua forma. Una sola immagine corretta, o più se impostato; punteggio come per una scelta singola o multipla.",
+    "map_pin": "I giocatori mettono una puntina su una mappa senza nomi di luoghi; i punti calano con la distanza dall'obiettivo."
   },
   "sessions": {
     "running_one": "{{count}} sala lo sta giocando",

@@ -71,6 +71,9 @@ export interface FormValues {
   /** Empty (null) until the author sets it: a draft may wait for it. */
   numericValue: number | null;
   numericTolerance: number | null;
+  /** Map pin: the target place; null until the author clicks the map. */
+  mapLat: number | null;
+  mapLon: number | null;
   /** Image choice: several pictures may be right. */
   multiSelect: boolean;
   options: OptionValue[];
@@ -115,6 +118,8 @@ export function initialValues(q?: QuizDetailDtoQuestionsItem): FormValues {
       scoring: 'standard',
       numericValue: null,
       numericTolerance: 0,
+      mapLat: null,
+      mapLon: null,
       multiSelect: false,
       options: [newOption(0), newOption(1)],
       acceptedAnswers: [],
@@ -146,6 +151,8 @@ export function initialValues(q?: QuizDetailDtoQuestionsItem): FormValues {
     scoring: (q.scoring ?? 'standard') as Scoring,
     numericValue: q.numericValue == null ? null : Number(q.numericValue),
     numericTolerance: q.numericTolerance == null ? null : Number(q.numericTolerance),
+    mapLat: q.mapLat ?? null,
+    mapLon: q.mapLon ?? null,
     multiSelect: q.multiSelect ?? false,
     options: q.options.map((o, i) => ({
       key: o.id,
@@ -312,6 +319,9 @@ export function buildPayload(v: FormValues) {
       numericValue: v.numericValue ?? undefined,
       numericTolerance: v.numericTolerance == null ? undefined : Math.max(0, v.numericTolerance),
     };
+  }
+  if (v.type === 'map_pin') {
+    return { ...base, mapLat: v.mapLat ?? undefined, mapLon: v.mapLon ?? undefined };
   }
   return base;
 }

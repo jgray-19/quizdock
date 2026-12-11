@@ -11,7 +11,14 @@ import type {
   SlideTextAlign,
   SlideTextSize,
 } from '@quiz-dock/contracts';
-import { TILE_RATIO, fillSlideBlocks, hasMediaBlock } from '@quiz-dock/contracts';
+import {
+  TILE_RATIO,
+  distanceKm,
+  fillSlideBlocks,
+  hasMediaBlock,
+  parsePin,
+} from '@quiz-dock/contracts';
+import { PinMap } from '@/components/pin-map';
 import {
   Fragment,
   type ReactNode,
@@ -449,12 +456,43 @@ export function Distribution({
 export function RevealAnswer({
   question,
   reveal,
+  yours,
 }: {
   question: QuestionStartPayload;
   reveal: QuestionRevealPayload;
+  /** The viewer's own answer, to mark their pin on a map pin question. */
+  yours?: unknown;
 }) {
   const { t } = useTranslation('live');
   const opts = question.options;
+
+  if (question.type === 'map_pin') {
+    const target = parsePin(reveal.correctValue);
+    const mine = parsePin(yours);
+    const pins = (reveal.pins ?? []).map((p) => ({ ...p, label: p.nickname }));
+    return (
+      <div className="qd-reveal flex w-full flex-col items-center gap-[0.75em]">
+        {mine && target ? (
+          <p className="text-[1.25em]">
+            {t('reveal.pinDistance', { km: Math.round(distanceKm(mine, target)) })}
+          </p>
+        ) : null}
+        <PinMap target={target} pins={pins} picked={mine} className="h-[45dvh]" />
+        <ol className="flex w-full max-w-[28em] flex-col gap-[0.25em] text-left">
+          {(reveal.pins ?? []).slice(0, 5).map((p, i) => (
+            <li key={`${p.nickname}-${i}`} className="flex justify-between gap-[1em]">
+              <span>
+                {i + 1}. {p.nickname}
+              </span>
+              <span className="tabular-nums">
+                {Math.round(p.distanceKm)} km · {p.points}
+              </span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    );
+  }
 
   // QCM / V-F / sondage : répartition par option (avec intitulés).
   if (opts?.length && question.type !== 'ordering') {

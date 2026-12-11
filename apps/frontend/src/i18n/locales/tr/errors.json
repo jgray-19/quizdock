@@ -144,7 +144,11 @@
     },
     "hint_empty": "Bir ipucunun metne ya da resme ihtiyacı var.",
     "hint_two_visuals": "Bir ipucu resim ya da video gösterir, ikisini birden değil.",
-    "hint_two_sounds": "İpucunun videosunun kendi sesi var: yanında başka ses olmaz."
+    "hint_two_sounds": "İpucunun videosunun kendi sesi var: yanında başka ses olmaz.",
+    "map_pin": {
+      "not_allowed": "Hedef yeri yalnızca haritada iğne sorusunda olur.",
+      "target_required": "Hedefi belirlemek için haritaya tıklayın."
+    }
   },
   "validation": "Bazı alanlar geçersiz.",
   "internal": "Dahili hata.",

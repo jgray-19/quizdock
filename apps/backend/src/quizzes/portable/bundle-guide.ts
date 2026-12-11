@@ -72,6 +72,8 @@ export const GUIDE_FIELDS = {
       'scoring',
       'numericValue',
       'numericTolerance',
+      'mapLat',
+      'mapLon',
       'options',
       'acceptedAnswers',
     ],
@@ -130,6 +132,8 @@ const TYPE_RULES: Record<QuestionType, string> = {
   numeric:
     'the answer is a number (a slider, a year, a count). No `options`; `numericValue` is the right number, `numericTolerance` the margin accepted on either side (0 = exact).',
   ordering: `answers to put in order (a puzzle). ${OPTIONS_MIN} to ${OPTIONS_MAX} options, in any display order, each with \`correctOrderIndex\`: its place in the right order, counted from 0, each place used once.`,
+  map_pin:
+    'players drop a pin on a world map without place names; points fall with the distance (`exp(-km / 1500)`). No `options`; `mapLat`, `mapLon` are the target in degrees.',
   poll: `a survey, no correct answer and no points. ${OPTIONS_MIN} to ${OPTIONS_MAX} options, none with \`isCorrect\`.`,
 };
 
@@ -193,6 +197,11 @@ export function guideExample(): z.input<typeof quizBundleSchema> {
         opt(1, 'Mercury', { correctOrderIndex: 0 }),
         opt(2, 'Venus', { correctOrderIndex: 1 }),
       ],
+    },
+    map_pin: {
+      prompt: 'Where is CERN?',
+      mapLat: 46.2338,
+      mapLon: 6.047,
     },
     poll: {
       prompt: 'Which planet would you visit?',

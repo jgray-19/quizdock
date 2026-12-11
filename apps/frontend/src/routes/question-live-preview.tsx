@@ -81,6 +81,8 @@ function previewQuestion(v: FormValues): QuizDetailDtoQuestionsItem {
     scoring: p.scoring ?? 'standard',
     numericValue: v.numericValue == null ? null : String(v.numericValue),
     numericTolerance: v.numericTolerance == null ? null : String(v.numericTolerance),
+    mapLat: v.type === 'map_pin' ? v.mapLat : null,
+    mapLon: v.type === 'map_pin' ? v.mapLon : null,
     multiSelect: v.type === 'image_choice' && v.multiSelect,
     options: (p.options ?? []).map((o, i) => ({
       id: v.options[i]?.key ?? String(i),

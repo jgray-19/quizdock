@@ -146,7 +146,11 @@
     },
     "hint_empty": "Podpowiedź potrzebuje tekstu lub obrazu.",
     "hint_two_visuals": "Podpowiedź pokazuje obraz albo wideo, nie oba naraz.",
-    "hint_two_sounds": "Wideo podpowiedzi ma własny dźwięk: bez innego nagrania."
+    "hint_two_sounds": "Wideo podpowiedzi ma własny dźwięk: bez innego nagrania.",
+    "map_pin": {
+      "not_allowed": "Tylko pytanie z pinezką na mapie ma miejsce docelowe.",
+      "target_required": "Kliknij mapę, aby ustawić cel."
+    }
   },
   "validation": "Niektóre pola są nieprawidłowe.",
   "internal": "Błąd wewnętrzny.",

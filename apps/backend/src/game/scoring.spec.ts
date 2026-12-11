@@ -1,4 +1,10 @@
-import { OptionColor, OptionShape, PointsMode, QuestionType } from '@quiz-dock/contracts';
+import {
+  OptionColor,
+  OptionShape,
+  PointsMode,
+  QuestionType,
+  distanceKm,
+} from '@quiz-dock/contracts';
 import type { AnswerValue, SnapshotOption, SnapshotQuestion } from './game.types';
 import {
   basePointsFor,
@@ -475,5 +481,38 @@ describe('isAnswerValue', () => {
     expect(isAnswerValue({ id: 'a' })).toBe(false);
     expect(isAnswerValue(null)).toBe(false);
     expect(isAnswerValue(undefined)).toBe(false);
+  });
+});
+
+describe('map pin', () => {
+  const CERN = { lat: 46.2338, lon: 6.047 };
+  const pinQ = (over: Partial<SnapshotQuestion> = {}) =>
+    question({ type: QuestionType.MapPin, mapLat: CERN.lat, mapLon: CERN.lon, ...over });
+
+  it('gives the full points on the target, whatever the speed', () => {
+    const r = scoreAnswer({
+      question: pinQ(),
+      answer: '46.23380,6.04700',
+      tMs: 19_000,
+      prevStreak: 2,
+    });
+    expect(r).toMatchObject({ correct: true, points: 1000 + streakBonus(3), newStreak: 3 });
+  });
+
+  it('gives exp(-d / 1500 km) of the points off the target, streak untouched', () => {
+    // Paris: 402 km from CERN.
+    const answer = '48.85660,2.35220';
+    const share = Math.exp(-distanceKm(CERN, { lat: 48.8566, lon: 2.3522 }) / 1500);
+    const r = scoreAnswer({ question: pinQ(), answer, tMs: 0, prevStreak: 2 });
+    expect(r.points).toBe(Math.round(1000 * share));
+    expect(r.points).toBe(765);
+    expect(r).toMatchObject({ correct: false, newStreak: 2 });
+  });
+
+  it('gives nothing for an answer that is not a pin, or without a target', () => {
+    expect(
+      scoreAnswer({ question: pinQ(), answer: 'Geneva', tMs: 0, prevStreak: 2 }),
+    ).toMatchObject({ points: 0, newStreak: 0 });
+    expect(creditFor(pinQ({ mapLat: null }), '46.2338,6.047')).toBe(0);
   });
 });

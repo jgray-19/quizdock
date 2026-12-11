@@ -99,7 +99,8 @@
       "numeric": "Numerica",
       "ordering": "Ordine",
       "poll": "Sondaggio",
-      "image_choice": "Immagini"
+      "image_choice": "Immagini",
+      "map_pin": "Puntina sulla mappa"
     },
     "reviewHint": "Mostra di nuovo questa domanda",
     "tabs": {
@@ -448,7 +449,8 @@
     "closestTitle": "Risposte più vicine",
     "closestDistance": "±{{distance}}",
     "yourPick": "tu",
-    "yourAnswer": "La tua risposta:"
+    "yourAnswer": "La tua risposta:",
+    "pinDistance": "La tua puntina: a {{km}} km"
   },
   "rating": {
     "thanks": "Grazie per la tua recensione 🙏",
@@ -487,7 +489,8 @@
     "fixed": "Punti fissi",
     "image_choice": "Un’immagine corretta — sceglila.",
     "image_choice_multi": "Più immagini corrette — spuntale tutte, poi invia. Tutto o niente.",
-    "image_choice_multi_partial": "Più immagini corrette — ogni spunta corretta conta, ogni spunta errata ne annulla una."
+    "image_choice_multi_partial": "Più immagini corrette — ogni spunta corretta conta, ogni spunta errata ne annulla una.",
+    "map_pin": "Metti una puntina sulla mappa: più vicino, più punti."
   },
   "preview": {
     "note": "Anteprima in sola lettura di ciò che un partecipante vede in questo momento.",

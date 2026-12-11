@@ -99,7 +99,8 @@
       "numeric": "Numérique",
       "ordering": "Ordre",
       "poll": "Sondage",
-      "image_choice": "Images"
+      "image_choice": "Images",
+      "map_pin": "Épingle sur carte"
     },
     "reviewHint": "Réafficher cette question",
     "tabs": {
@@ -448,7 +449,8 @@
     "closestTitle": "Réponses les plus proches",
     "closestDistance": "±{{distance}}",
     "yourPick": "toi",
-    "yourAnswer": "Ta réponse :"
+    "yourAnswer": "Ta réponse :",
+    "pinDistance": "Votre épingle : à {{km}} km"
   },
   "rating": {
     "thanks": "Merci pour ton avis 🙏",
@@ -487,7 +489,8 @@
     "fixed": "Points fixes",
     "image_choice": "Une seule bonne image — choisis-la.",
     "image_choice_multi": "Plusieurs bonnes images — coche-les toutes, puis valide. Tout ou rien.",
-    "image_choice_multi_partial": "Plusieurs bonnes images — chaque bonne case compte, chaque mauvaise en annule une."
+    "image_choice_multi_partial": "Plusieurs bonnes images — chaque bonne case compte, chaque mauvaise en annule une.",
+    "map_pin": "Posez une épingle sur la carte — plus près, plus de points."
   },
   "preview": {
     "note": "Aperçu en lecture seule de ce qu’un participant voit en ce moment.",

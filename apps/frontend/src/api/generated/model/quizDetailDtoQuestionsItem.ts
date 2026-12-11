@@ -67,6 +67,10 @@ export type QuizDetailDtoQuestionsItem = {
   numericValue: string | null;
   /** @nullable */
   numericTolerance: string | null;
+  /** @nullable */
+  mapLat: number | null;
+  /** @nullable */
+  mapLon: number | null;
   multiSelect: boolean;
   options: QuizDetailDtoQuestionsItemOptionsItem[];
   acceptedAnswers: QuizDetailDtoQuestionsItemAcceptedAnswersItem[];

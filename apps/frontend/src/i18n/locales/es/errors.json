@@ -145,7 +145,11 @@
     },
     "hint_empty": "Una pista necesita un texto o una imagen.",
     "hint_two_visuals": "Una pista muestra una imagen o un vídeo, no ambos.",
-    "hint_two_sounds": "El vídeo de una pista trae su propio sonido: ningún otro audio con él."
+    "hint_two_sounds": "El vídeo de una pista trae su propio sonido: ningún otro audio con él.",
+    "map_pin": {
+      "not_allowed": "Solo una pregunta de chincheta en mapa lleva un lugar objetivo.",
+      "target_required": "Haz clic en el mapa para fijar el objetivo."
+    }
   },
   "validation": "Algunos campos no son válidos.",
   "internal": "Error interno.",

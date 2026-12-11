@@ -4668,7 +4668,8 @@
                     "numeric",
                     "ordering",
                     "poll",
-                    "image_choice"
+                    "image_choice",
+                    "map_pin"
                   ]
                 },
                 "prompt": {
@@ -5062,6 +5063,14 @@
                   "type": "string",
                   "nullable": true
                 },
+                "mapLat": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "mapLon": {
+                  "type": "number",
+                  "nullable": true
+                },
                 "multiSelect": {
                   "type": "boolean"
                 },
@@ -5187,6 +5196,8 @@
                 "scoring",
                 "numericValue",
                 "numericTolerance",
+                "mapLat",
+                "mapLon",
                 "multiSelect",
                 "options",
                 "acceptedAnswers"
@@ -9376,7 +9387,8 @@
                     "numeric",
                     "ordering",
                     "poll",
-                    "image_choice"
+                    "image_choice",
+                    "map_pin"
                   ]
                 },
                 "prompt": {
@@ -9770,6 +9782,14 @@
                   "type": "string",
                   "nullable": true
                 },
+                "mapLat": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "mapLon": {
+                  "type": "number",
+                  "nullable": true
+                },
                 "multiSelect": {
                   "type": "boolean"
                 },
@@ -9895,6 +9915,8 @@
                 "scoring",
                 "numericValue",
                 "numericTolerance",
+                "mapLat",
+                "mapLon",
                 "multiSelect",
                 "options",
                 "acceptedAnswers"
@@ -10719,7 +10741,8 @@
                     "numeric",
                     "ordering",
                     "poll",
-                    "image_choice"
+                    "image_choice",
+                    "map_pin"
                   ]
                 },
                 "prompt": {
@@ -11113,6 +11136,14 @@
                   "type": "string",
                   "nullable": true
                 },
+                "mapLat": {
+                  "type": "number",
+                  "nullable": true
+                },
+                "mapLon": {
+                  "type": "number",
+                  "nullable": true
+                },
                 "multiSelect": {
                   "type": "boolean"
                 },
@@ -11238,6 +11269,8 @@
                 "scoring",
                 "numericValue",
                 "numericTolerance",
+                "mapLat",
+                "mapLon",
                 "multiSelect",
                 "options",
                 "acceptedAnswers"
@@ -11918,7 +11951,8 @@
               "numeric",
               "ordering",
               "poll",
-              "image_choice"
+              "image_choice",
+              "map_pin"
             ]
           },
           "prompt": {
@@ -12323,6 +12357,16 @@
             "type": "number",
             "minimum": 0
           },
+          "mapLat": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90
+          },
+          "mapLon": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180
+          },
           "multiSelect": {
             "default": false,
             "type": "boolean"
@@ -12437,7 +12481,8 @@
               "numeric",
               "ordering",
               "poll",
-              "image_choice"
+              "image_choice",
+              "map_pin"
             ]
           },
           "prompt": {
@@ -12831,6 +12876,14 @@
             "type": "string",
             "nullable": true
           },
+          "mapLat": {
+            "type": "number",
+            "nullable": true
+          },
+          "mapLon": {
+            "type": "number",
+            "nullable": true
+          },
           "multiSelect": {
             "type": "boolean"
           },
@@ -12956,6 +13009,8 @@
           "scoring",
           "numericValue",
           "numericTolerance",
+          "mapLat",
+          "mapLon",
           "multiSelect",
           "options",
           "acceptedAnswers"
@@ -13005,7 +13060,8 @@
               "numeric",
               "ordering",
               "poll",
-              "image_choice"
+              "image_choice",
+              "map_pin"
             ]
           },
           "prompt": {
@@ -13409,6 +13465,16 @@
           "numericTolerance": {
             "type": "number",
             "minimum": 0
+          },
+          "mapLat": {
+            "type": "number",
+            "minimum": -90,
+            "maximum": 90
+          },
+          "mapLon": {
+            "type": "number",
+            "minimum": -180,
+            "maximum": 180
           },
           "multiSelect": {
             "default": false,

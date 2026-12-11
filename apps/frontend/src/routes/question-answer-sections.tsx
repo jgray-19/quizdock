@@ -12,6 +12,7 @@ import { Label } from '@/components/ui/label';
 import { Select } from '@/components/ui/select';
 import { COLOR_BG, OPTION_BG_FALLBACK } from '@/lib/option-style';
 import { SortableRow } from '@/components/sortable-row';
+import { PinMap } from '@/components/pin-map';
 import { cn } from '@/lib/utils';
 import { FieldMessage } from '@/components/ui/field-message';
 import { type FieldIssue, issuesFor } from '@/lib/question-issues';
@@ -347,6 +348,32 @@ export function NumericSection({ form, issues }: { form: QuestionFormApi; issues
         </form.Field>
       </div>
       <p className="text-muted-foreground text-xs">{t('questionForm.decimalsAllowed')}</p>
+    </fieldset>
+  );
+}
+
+/** A map pin's target: a click on the map sets it. */
+export function MapPinSection({ form, issues }: { form: QuestionFormApi; issues: FieldIssue[] }) {
+  const { t } = useTranslation(['editor', 'common']);
+  const lat = useStore(form.store, (st) => st.values.mapLat);
+  const lon = useStore(form.store, (st) => st.values.mapLon);
+  const target = lat == null || lon == null ? null : { lat, lon };
+  return (
+    <fieldset id="qf-mapLat" className="flex flex-col gap-2">
+      <legend className={SECTION_LEGEND}>{t('questionForm.mapPinLegend')}</legend>
+      <p className="text-muted-foreground text-xs">{t('questionForm.mapPinHelp')}</p>
+      <PinMap
+        picked={target}
+        onPick={(p) => {
+          form.setFieldValue('mapLat', Math.round(p.lat * 1e5) / 1e5);
+          form.setFieldValue('mapLon', Math.round(p.lon * 1e5) / 1e5);
+        }}
+        className="h-72"
+      />
+      <p className="text-sm tabular-nums">
+        {target ? `${target.lat.toFixed(4)}, ${target.lon.toFixed(4)}` : '—'}
+      </p>
+      <FieldMessage issues={issuesFor(issues, 'mapLat')} />
     </fieldset>
   );
 }

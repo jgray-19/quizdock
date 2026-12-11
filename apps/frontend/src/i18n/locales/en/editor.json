@@ -9,7 +9,8 @@
     "numeric": "Numeric",
     "ordering": "Reorder",
     "poll": "Poll",
-    "image_choice": "Image choice"
+    "image_choice": "Image choice",
+    "map_pin": "Map pin"
   },
   "header": {
     "history": "History",
@@ -327,6 +328,9 @@
       "image_choice": {
         "standard": "All or nothing",
         "partial": "Partial credit"
+      },
+      "map_pin": {
+        "standard": "By distance"
       }
     },
     "scoringHelp": {
@@ -349,6 +353,9 @@
       "image_choice": {
         "standard": "All or nothing: every right picture ticked, and no wrong one.",
         "partial": "Partial credit (several right pictures): each right tick earns its share, each wrong tick cancels one."
+      },
+      "map_pin": {
+        "standard": "Points fall with the distance: full at the target, about a third at 1500 km. No speed bonus."
       }
     },
     "removeOptionConfirm": {
@@ -410,7 +417,9 @@
       "alone": "Media alone"
     },
     "revealDelayAutoValue": "auto ({{seconds}} s)",
-    "timingSummary": "{{time}} s"
+    "timingSummary": "{{time}} s",
+    "mapPinLegend": "Target",
+    "mapPinHelp": "Click the map to set the place to find."
   },
   "timeline": {
     "legend": "Timeline",
@@ -708,7 +717,8 @@
     "numeric": "The participant enters a number; correct when within ± tolerance of the target.",
     "ordering": "The participant sorts the choices into the order set by the positions (#). All or nothing.",
     "poll": "Opinion only: no correct answer, no points; the distribution is shown at the reveal.",
-    "image_choice": "The answers are pictures, 2 or 4, each with its colour and shape. One right picture, or several when set; scored like a single or multiple choice."
+    "image_choice": "The answers are pictures, 2 or 4, each with its colour and shape. One right picture, or several when set; scored like a single or multiple choice.",
+    "map_pin": "Players drop a pin on a map without place names; points fall with the distance to the target."
   },
   "sessions": {
     "running_one": "{{count}} lobby is playing it",

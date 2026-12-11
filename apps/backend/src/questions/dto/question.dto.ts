@@ -46,6 +46,7 @@ export const questionSchema = z.object({
     'ordering',
     'poll',
     'image_choice',
+    'map_pin',
   ]),
   prompt: z.string(),
   media: questionMediaSchema,
@@ -69,6 +70,9 @@ export const questionSchema = z.object({
   scoring: z.enum(['standard', 'closest', 'partial', 'lenient']),
   numericValue: z.string().nullable(),
   numericTolerance: z.string().nullable(),
+  /** map_pin: the target place, in degrees. */
+  mapLat: z.number().nullable(),
+  mapLon: z.number().nullable(),
   /** image_choice: several pictures may be right. */
   multiSelect: z.boolean(),
   options: z.array(answerOptionSchema),

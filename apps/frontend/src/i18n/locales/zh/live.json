@@ -97,7 +97,8 @@
       "numeric": "数字",
       "ordering": "排序",
       "poll": "投票",
-      "image_choice": "图片题"
+      "image_choice": "图片题",
+      "map_pin": "地图标记"
     },
     "reviewHint": "再次显示此题",
     "tabs": {
@@ -439,7 +440,8 @@
     "closestTitle": "最接近的答案",
     "closestDistance": "±{{distance}}",
     "yourPick": "你",
-    "yourAnswer": "你的答案："
+    "yourAnswer": "你的答案：",
+    "pinDistance": "你的标记：相距 {{km}} 公里"
   },
   "rating": {
     "thanks": "感谢你的评价 🙏",
@@ -477,7 +479,8 @@
     "fixed": "固定积分",
     "image_choice": "只有一张正确图片——选出它。",
     "image_choice_multi": "多张正确图片——全部勾选后提交。全对才得分。",
-    "image_choice_multi_partial": "多张正确图片——每勾对一项得分，每勾错一项抵消一项。"
+    "image_choice_multi_partial": "多张正确图片——每勾对一项得分，每勾错一项抵消一项。",
+    "map_pin": "在地图上放置标记——越近得分越高。"
   },
   "preview": {
     "note": "参与者此刻所见的只读预览。",

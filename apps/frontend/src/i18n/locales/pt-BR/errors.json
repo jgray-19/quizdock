@@ -1,1 +1,8 @@
-{}
+{
+  "question": {
+    "map_pin": {
+      "not_allowed": "Só uma pergunta de alfinete no mapa tem um lugar-alvo.",
+      "target_required": "Clique no mapa para definir o alvo."
+    }
+  }
+}

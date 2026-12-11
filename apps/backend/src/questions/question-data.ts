@@ -11,6 +11,7 @@ import { normalizeAnswer, questionIssues } from './dto/question-content.schema';
 /** The question's own columns (its media slots aside: resolved by their caller). */
 export function questionData(dto: QuestionContent) {
   const isNumeric = dto.type === 'numeric';
+  const isPin = dto.type === 'map_pin';
   return {
     type: dto.type,
     prompt: dto.prompt,
@@ -34,6 +35,8 @@ export function questionData(dto: QuestionContent) {
     // A draft may leave them unset: null, not "unchanged" on an update.
     numericValue: isNumeric ? (dto.numericValue ?? null) : null,
     numericTolerance: isNumeric ? (dto.numericTolerance ?? null) : null,
+    mapLat: isPin ? (dto.mapLat ?? null) : null,
+    mapLon: isPin ? (dto.mapLon ?? null) : null,
     multiSelect: dto.type === 'image_choice' && dto.multiSelect,
   };
 }
@@ -98,6 +101,8 @@ export function storedQuestionIssues(q: {
   multiSelect: boolean;
   numericValue: Prisma.Decimal | null;
   numericTolerance: Prisma.Decimal | null;
+  mapLat: number | null;
+  mapLon: number | null;
   options: {
     text: string | null;
     mediaId: string | null;

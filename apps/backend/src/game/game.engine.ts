@@ -8,6 +8,9 @@ import {
 import {
   AUDIO_TARGETS,
   LANGUAGE_RE,
+  QuestionType,
+  distanceKm,
+  parsePin,
   resolveAudioTarget,
   type AnswerAck,
   type AnswerRefusal,
@@ -28,6 +31,7 @@ import type {
   MediaAnchor,
   MediaPreloadPayload,
   MediaReadinessPayload,
+  PinRow,
   PlayerPresence,
   QuestionHintPayload,
   QuestionRevealPayload,
@@ -64,7 +68,7 @@ import { noticeOf } from './game.types';
 import { isForeignKeyViolation } from './prisma-errors';
 import { RedisService } from '../redis/redis.service';
 import { buildRevealCommon } from './reveal';
-import { isDeferred, rankClosest, scoreAnswer, withHint } from './scoring';
+import { isDeferred, pinTarget, rankClosest, scoreAnswer, withHint } from './scoring';
 import { SessionArchiveService } from './session-archive.service';
 import { resumeQuestionWindow } from './chrono';
 import {
@@ -1019,6 +1023,10 @@ export class GameEngine {
     records: Map<string, AnswerRecord>,
   ): Promise<QuestionRevealPayload> {
     const common: QuestionRevealPayload = buildRevealCommon(question, [...records.values()]);
+    if (question.type === QuestionType.MapPin) {
+      common.pins = await this.pinRows(pin, question, records);
+      return common;
+    }
     if (!isDeferred(question)) return common;
     const players = await this.game.players(pin);
     const rows = rankClosest(
@@ -1038,6 +1046,31 @@ export class GameEngine {
       };
     });
     return common;
+  }
+
+  /** Every pin of a map pin question with its distance and points, the closest first. */
+  private async pinRows(
+    pin: string,
+    question: SnapshotQuestion,
+    records: Map<string, AnswerRecord>,
+  ): Promise<PinRow[]> {
+    const target = pinTarget(question);
+    if (!target) return [];
+    const players = await this.game.players(pin);
+    const rows: PinRow[] = [];
+    for (const [key, r] of records) {
+      const at = parsePin(r.answer);
+      if (!at) continue;
+      const p = players.get(key);
+      rows.push({
+        nickname: p?.nickname ?? '?',
+        avatar: p?.avatar,
+        ...at,
+        distanceKm: distanceKm(at, target),
+        points: r.pointsAwarded,
+      });
+    }
+    return rows.sort((a, b) => a.distanceKm - b.distanceKm);
   }
 
   /**

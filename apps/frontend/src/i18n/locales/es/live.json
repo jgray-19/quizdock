@@ -99,7 +99,8 @@
       "numeric": "Numérica",
       "ordering": "Orden",
       "poll": "Encuesta",
-      "image_choice": "Imágenes"
+      "image_choice": "Imágenes",
+      "map_pin": "Chincheta en mapa"
     },
     "reviewHint": "Volver a mostrar esta pregunta",
     "tabs": {
@@ -448,7 +449,8 @@
     "closestTitle": "Respuestas más cercanas",
     "closestDistance": "±{{distance}}",
     "yourPick": "tú",
-    "yourAnswer": "Tu respuesta:"
+    "yourAnswer": "Tu respuesta:",
+    "pinDistance": "Tu chincheta: a {{km}} km"
   },
   "rating": {
     "thanks": "Gracias por tu opinión 🙏",
@@ -487,7 +489,8 @@
     "fixed": "Puntos fijos",
     "image_choice": "Una imagen correcta — elígela.",
     "image_choice_multi": "Varias imágenes correctas — márcalas todas y envía. Todo o nada.",
-    "image_choice_multi_partial": "Varias imágenes correctas — cada marca correcta cuenta, cada errónea anula una."
+    "image_choice_multi_partial": "Varias imágenes correctas — cada marca correcta cuenta, cada errónea anula una.",
+    "map_pin": "Coloca una chincheta en el mapa: cuanto más cerca, más puntos."
   },
   "preview": {
     "note": "Vista de solo lectura de lo que ve un participante ahora mismo.",

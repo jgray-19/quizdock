@@ -11,6 +11,7 @@
 
 export * from './background';
 export * from './image-choice';
+export * from './map-pin';
 export * from './media-sniff';
 export * from './preferences';
 export * from './question-media';
@@ -66,6 +67,8 @@ export enum QuestionType {
   Poll = 'poll',
   /** Answers that are pictures (see image-choice.ts). */
   ImageChoice = 'image_choice',
+  /** A pin on a map, scored by its distance to the target (see map-pin.ts). */
+  MapPin = 'map_pin',
 }
 
 /** Mode de points d'une question (technique §5). */
@@ -463,7 +466,7 @@ export interface PersonalResult {
   rank: number;
   /** Share of the credit earned (0..1) when the scoring gives partial credit. */
   credit?: number;
-  /** Numeric `closest`: own proximity rank and distance to the target. */
+  /** Numeric `closest`: own proximity rank and distance to the target (km for a map pin). */
   closestRank?: number;
   distance?: number;
   /** Answered after the hint: its share (%) and the points it took (SPECIFICATIONS-HINTS). */
@@ -482,6 +485,16 @@ export interface ClosestRow {
   points: number;
 }
 
+/** One player's pin on a `map_pin` question, shown at reveal. */
+export interface PinRow {
+  nickname: string;
+  avatar?: string;
+  lat: number;
+  lon: number;
+  distanceKm: number;
+  points: number;
+}
+
 export interface QuestionRevealPayload {
   correctOptionIds?: string[];
   correctValue?: number | string | string[];
@@ -490,6 +503,8 @@ export interface QuestionRevealPayload {
   distribution: Record<string, number>;
   /** Numeric `closest`: answers from the closest to the farthest (top 10). */
   closest?: ClosestRow[];
+  /** Map pin: every pin, the closest first. `correctValue` is the target as `"lat,lon"`. */
+  pins?: PinRow[];
   yourResult?: PersonalResult;
 }
 

@@ -9,7 +9,8 @@
     "numeric": "Sayısal",
     "ordering": "Sıralama",
     "poll": "Anket",
-    "image_choice": "Resim seçimi"
+    "image_choice": "Resim seçimi",
+    "map_pin": "Haritada iğne"
   },
   "header": {
     "history": "Geçmiş",
@@ -327,6 +328,9 @@
       "image_choice": {
         "standard": "Ya hep ya hiç",
         "partial": "Kısmi puan"
+      },
+      "map_pin": {
+        "standard": "Mesafeye göre"
       }
     },
     "scoringHelp": {
@@ -349,6 +353,9 @@
       "image_choice": {
         "standard": "Ya hep ya hiç: tüm doğru görseller işaretlenmeli, yanlış görsellerin hiçbiri işaretlenmemelidir.",
         "partial": "Kısmi puan (birden fazla doğru görsel): işaretlenen her doğru görsel kendi payını kazandırır, her yanlış görsel bir doğru görselin puanını götürür."
+      },
+      "map_pin": {
+        "standard": "Puanlar mesafeyle azalır: hedefte tam puan, 1500 km'de yaklaşık üçte bir. Hız bonusu yok."
       }
     },
     "removeOptionConfirm": {
@@ -408,7 +415,9 @@
       "alone": "Yalnızca medya"
     },
     "revealDelayAutoValue": "oto ({{seconds}} sn)",
-    "timingSummary": "{{time}} sn"
+    "timingSummary": "{{time}} sn",
+    "mapPinLegend": "Hedef",
+    "mapPinHelp": "Bulunacak yeri belirlemek için haritaya tıklayın."
   },
   "timeline": {
     "legend": "Zaman çizelgesi",
@@ -706,7 +715,8 @@
     "numeric": "Katılımcı bir sayı girer; Hedefin ± toleransı dahilindeyken doğru.",
     "ordering": "Katılımcı, seçenekleri konumlara (#) göre belirlenen sıraya göre sıralar. Ya hep ya hiç.",
     "poll": "Yalnızca görüş: doğru cevap yok, puan yok; dağıtım, gösterimde gösterilmektedir.",
-    "image_choice": "Cevaplar, her biri kendi rengine ve şekline sahip 2 veya 4 resimdir. Bir doğru resim veya ayarlandığında birkaç tane; tek veya çoktan seçmeli olarak puanlanmıştır."
+    "image_choice": "Cevaplar, her biri kendi rengine ve şekline sahip 2 veya 4 resimdir. Bir doğru resim veya ayarlandığında birkaç tane; tek veya çoktan seçmeli olarak puanlanmıştır.",
+    "map_pin": "Oyuncular yer adları olmayan bir haritaya iğne bırakır; puanlar hedefe olan mesafeyle azalır."
   },
   "sessions": {
     "running_one": "{{count}} oda bunu oynuyor",

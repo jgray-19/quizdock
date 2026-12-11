@@ -143,7 +143,11 @@
     },
     "hint_empty": "提示需要文字或图片。",
     "hint_two_visuals": "提示只能显示图片或视频，不能两者都有。",
-    "hint_two_sounds": "提示的视频自带声音：不能再加其他音频。"
+    "hint_two_sounds": "提示的视频自带声音：不能再加其他音频。",
+    "map_pin": {
+      "not_allowed": "只有地图标记题才有目标地点。",
+      "target_required": "点击地图设置目标。"
+    }
   },
   "validation": "部分字段无效。",
   "internal": "内部错误。",

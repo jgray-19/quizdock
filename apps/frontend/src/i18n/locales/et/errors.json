@@ -1,1 +1,8 @@
-{}
+{
+  "question": {
+    "map_pin": {
+      "not_allowed": "Sihtkoht on ainult kaardinõela küsimusel.",
+      "target_required": "Klõpsa kaardil, et määrata sihtkoht."
+    }
+  }
+}

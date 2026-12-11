@@ -11,6 +11,8 @@ export function savedQuestionIssues(q: QuizDetailDtoQuestionsItem): QuestionIssu
     multiSelect: q.multiSelect,
     numericValue: q.numericValue == null ? null : Number(q.numericValue),
     numericTolerance: q.numericTolerance == null ? null : Number(q.numericTolerance),
+    mapLat: q.mapLat,
+    mapLon: q.mapLon,
     options: q.options,
     acceptedAnswers: q.acceptedAnswers,
   });

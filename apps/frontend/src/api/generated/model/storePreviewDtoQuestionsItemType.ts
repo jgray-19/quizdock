@@ -18,4 +18,5 @@ export const StorePreviewDtoQuestionsItemType = {
   ordering: 'ordering',
   poll: 'poll',
   image_choice: 'image_choice',
+  map_pin: 'map_pin',
 } as const;

@@ -67,6 +67,10 @@ export type StorePreviewDtoQuestionsItem = {
   numericValue: string | null;
   /** @nullable */
   numericTolerance: string | null;
+  /** @nullable */
+  mapLat: number | null;
+  /** @nullable */
+  mapLon: number | null;
   multiSelect: boolean;
   options: StorePreviewDtoQuestionsItemOptionsItem[];
   acceptedAnswers: StorePreviewDtoQuestionsItemAcceptedAnswersItem[];

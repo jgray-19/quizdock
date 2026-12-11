@@ -145,7 +145,11 @@
     },
     "hint_empty": "Un indice a besoin d’un texte ou d’une image.",
     "hint_two_visuals": "Un indice montre une image ou une vidéo, pas les deux.",
-    "hint_two_sounds": "La vidéo d’un indice a son propre son : pas d’autre audio avec elle."
+    "hint_two_sounds": "La vidéo d’un indice a son propre son : pas d’autre audio avec elle.",
+    "map_pin": {
+      "not_allowed": "Seule une question épingle sur carte prend un lieu cible.",
+      "target_required": "Cliquez sur la carte pour placer la cible."
+    }
   },
   "validation": "Certains champs sont invalides.",
   "internal": "Erreur interne.",

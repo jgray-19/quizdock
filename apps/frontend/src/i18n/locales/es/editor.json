@@ -9,7 +9,8 @@
     "numeric": "Numérica",
     "ordering": "Ordenar",
     "poll": "Encuesta",
-    "image_choice": "Elección con imágenes"
+    "image_choice": "Elección con imágenes",
+    "map_pin": "Chincheta en mapa"
   },
   "header": {
     "history": "Historial",
@@ -331,6 +332,9 @@
       "image_choice": {
         "standard": "Todo o nada",
         "partial": "Crédito parcial"
+      },
+      "map_pin": {
+        "standard": "Según la distancia"
       }
     },
     "scoringHelp": {
@@ -353,6 +357,9 @@
       "image_choice": {
         "standard": "Todo o nada: todas las imágenes correctas marcadas y ninguna incorrecta.",
         "partial": "Crédito parcial (varias imágenes correctas): cada marca correcta suma su parte, cada marca errónea anula una."
+      },
+      "map_pin": {
+        "standard": "Los puntos bajan con la distancia: todos en el objetivo, alrededor de un tercio a 1500 km. Sin bonus de velocidad."
       }
     },
     "removeOptionConfirm": {
@@ -414,7 +421,9 @@
       "alone": "Solo el medio"
     },
     "revealDelayAutoValue": "auto ({{seconds}} s)",
-    "timingSummary": "{{time}} s"
+    "timingSummary": "{{time}} s",
+    "mapPinLegend": "Objetivo",
+    "mapPinHelp": "Haz clic en el mapa para fijar el lugar que hay que encontrar."
   },
   "timeline": {
     "legend": "Línea de tiempo",
@@ -713,7 +722,8 @@
     "numeric": "El participante introduce un número; correcto si está a ± tolerancia del valor objetivo.",
     "ordering": "El participante ordena las opciones según las posiciones (#). Todo o nada.",
     "poll": "Sondeo de opinión: sin respuesta correcta ni puntos; la distribución se muestra al revelar.",
-    "image_choice": "Las respuestas son imágenes, 2 o 4, cada una con su color y su forma. Una imagen correcta, o varias si se activa; se puntúa como una opción única o múltiple."
+    "image_choice": "Las respuestas son imágenes, 2 o 4, cada una con su color y su forma. Una imagen correcta, o varias si se activa; se puntúa como una opción única o múltiple.",
+    "map_pin": "Los jugadores colocan una chincheta en un mapa sin nombres de lugares; los puntos bajan con la distancia al objetivo."
   },
   "sessions": {
     "running_one": "{{count}} sala lo está jugando",

@@ -97,6 +97,8 @@ export function templateSteps(
     scoring: q.scoring,
     numericValue: q.numericValue == null ? null : String(q.numericValue),
     numericTolerance: q.numericTolerance == null ? null : String(q.numericTolerance),
+    mapLat: q.mapLat ?? null,
+    mapLon: q.mapLon ?? null,
     multiSelect: q.multiSelect,
     options: q.options.map((o, j) => ({
       id: `${questionId(i)}-o${j}`,

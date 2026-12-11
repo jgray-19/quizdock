@@ -101,7 +101,8 @@
       "numeric": "Liczba",
       "ordering": "Kolejność",
       "poll": "Ankieta",
-      "image_choice": "Obrazy"
+      "image_choice": "Obrazy",
+      "map_pin": "Pinezka na mapie"
     },
     "reviewHint": "Pokaż to pytanie ponownie",
     "tabs": {
@@ -457,7 +458,8 @@
     "closestTitle": "Najbliższe odpowiedzi",
     "closestDistance": "±{{distance}}",
     "yourPick": "ty",
-    "yourAnswer": "Twoja odpowiedź:"
+    "yourAnswer": "Twoja odpowiedź:",
+    "pinDistance": "Twoja pinezka: {{km}} km od celu"
   },
   "rating": {
     "thanks": "Dziękujemy za opinię 🙏",
@@ -497,7 +499,8 @@
     "fixed": "Stałe punkty",
     "image_choice": "Jeden poprawny obraz — wybierz go.",
     "image_choice_multi": "Kilka poprawnych obrazów — zaznacz wszystkie, potem wyślij. Wszystko albo nic.",
-    "image_choice_multi_partial": "Kilka poprawnych obrazów — każde poprawne zaznaczenie się liczy, każde błędne anuluje jedno."
+    "image_choice_multi_partial": "Kilka poprawnych obrazów — każde poprawne zaznaczenie się liczy, każde błędne anuluje jedno.",
+    "map_pin": "Wbij pinezkę w mapę — im bliżej, tym więcej punktów."
   },
   "preview": {
     "note": "Podgląd tylko do odczytu tego, co uczestnik widzi w tej chwili.",

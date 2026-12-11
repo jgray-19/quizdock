@@ -44,6 +44,8 @@ enum QuestionType {
   poll
   /// Answers are pictures (2 or 4), each with its colour and shape; one or several right.
   image_choice
+  /// A pin on a map, scored by its distance to the target.
+  map_pin
 
   @@map("question_type")
 }
@@ -302,6 +304,9 @@ model Question {
   scoring            QuestionScoring @default(standard)
   numericValue       Decimal?        @map("numeric_value")
   numericTolerance   Decimal?        @map("numeric_tolerance")
+  /// map_pin: the target place, in degrees.
+  mapLat             Float?          @map("map_lat")
+  mapLon             Float?          @map("map_lon")
   /// image_choice: several pictures may be right (scored like a multiple choice).
   multiSelect        Boolean         @default(false) @map("multi_select")
   createdAt          DateTime        @default(now()) @map("created_at") @db.Timestamptz(6)

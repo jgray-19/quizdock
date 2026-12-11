@@ -31,7 +31,19 @@
     "correct": "Õige",
     "submitUpdate": "Salvesta",
     "submitAdd": "Lisa",
-    "invalidError": "Vigane küsimus."
+    "invalidError": "Vigane küsimus.",
+    "mapPinLegend": "Sihtkoht",
+    "mapPinHelp": "Klõpsa kaardil, et määrata otsitav koht.",
+    "scoring": {
+      "map_pin": {
+        "standard": "Kauguse järgi"
+      }
+    },
+    "scoringHelp": {
+      "map_pin": {
+        "standard": "Punktid vähenevad kaugusega: täispunktid sihtkohas, umbes kolmandik 1500 km juures. Kiiruseboonust pole."
+      }
+    }
   },
   "media": {
     "library": {
@@ -79,5 +91,11 @@
     "kind": {
       "image": "Pilt"
     }
+  },
+  "questionType": {
+    "map_pin": "Kaardinõel"
+  },
+  "questionTypeHelp": {
+    "map_pin": "Mängijad panevad nõela kohanimedeta kaardile; punktid vähenevad kaugusega sihtkohast."
   }
 }

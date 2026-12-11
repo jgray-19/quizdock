@@ -6,7 +6,15 @@ import { LiveMotion } from '../game/motion/level';
 import { BackdropFade, StepEnter } from '../game/motion/step-transition';
 import { type Backdrop, stepKeyOf } from '../game/motion/step';
 import { FittedStage } from '../game/slide-stage';
-import { NICKNAME_MAX, type PlayerPresence, fillVariables, playsSound } from '@quiz-dock/contracts';
+import {
+  type LatLon,
+  NICKNAME_MAX,
+  type PlayerPresence,
+  fillVariables,
+  formatPin,
+  playsSound,
+} from '@quiz-dock/contracts';
+import { PinMap } from '@/components/pin-map';
 import {
   Ban,
   Check,
@@ -191,6 +199,7 @@ function PlayerView({ pin, session }: { pin: string; session: ReturnType<typeof 
   const [selected, setSelected] = useState<string[]>([]);
   const [order, setOrder] = useState<string[]>([]);
   const [freeValue, setFreeValue] = useState('');
+  const [pinGuess, setPinGuess] = useState<LatLon | null>(null);
   const [submitted, setSubmitted] = useState(false);
   // What was sent, as sent: the reveal shows that, never what is still typed or
   // ticked on the screen (an ordering left as it came, a text never sent).
@@ -281,6 +290,7 @@ function PlayerView({ pin, session }: { pin: string; session: ReturnType<typeof 
   useEffect(() => {
     setSelected([]);
     setFreeValue('');
+    setPinGuess(null);
     setSubmitted(false);
     setSent(null);
   }, [view.questionIndex]);
@@ -395,6 +405,21 @@ function PlayerView({ pin, session }: { pin: string; session: ReturnType<typeof 
   const renderAnswerInput = () => {
     if (!question) return <p className="text-muted-foreground">{t('player.waitingQuestion')}</p>;
     const opts = question.options ?? [];
+
+    if (question.type === 'map_pin') {
+      return (
+        <div className={cn('flex w-full flex-col gap-3', BACKDROP_PANEL)}>
+          <PinMap picked={pinGuess} onPick={setPinGuess} className="h-[45dvh]" />
+          <Button
+            type="button"
+            disabled={!pinGuess}
+            onClick={() => pinGuess && submit(formatPin(pinGuess))}
+          >
+            {t('player.submitAnswer')}
+          </Button>
+        </div>
+      );
+    }
 
     // Saisie libre : numérique (nombre) ou texte.
     if (question.type === 'numeric' || question.type === 'text_input') {
@@ -922,12 +947,14 @@ function PlayerView({ pin, session }: { pin: string; session: ReturnType<typeof 
                       .join(' → ')}
                   </strong>
                 </p>
-              ) : yourAnswer !== null && !Array.isArray(yourAnswer) ? (
+              ) : yourAnswer !== null &&
+                !Array.isArray(yourAnswer) &&
+                question.type !== 'map_pin' ? (
                 <p className="text-muted-foreground text-[0.95em]">
                   {t('reveal.yourAnswer')} <strong>{String(yourAnswer)}</strong>
                 </p>
               ) : null}
-              <RevealAnswer question={question} reveal={view.reveal} />
+              <RevealAnswer question={question} reveal={view.reveal} yours={yourAnswer} />
             </div>
           )
         ) : null}

@@ -9,7 +9,8 @@
     "numeric": "Zahl",
     "ordering": "Reihenfolge",
     "poll": "Umfrage",
-    "image_choice": "Bildauswahl"
+    "image_choice": "Bildauswahl",
+    "map_pin": "Kartenpin"
   },
   "header": {
     "history": "Verlauf",
@@ -327,6 +328,9 @@
       "image_choice": {
         "standard": "Alles oder nichts",
         "partial": "Teilpunkte"
+      },
+      "map_pin": {
+        "standard": "Nach Entfernung"
       }
     },
     "scoringHelp": {
@@ -349,6 +353,9 @@
       "image_choice": {
         "standard": "Alles oder nichts: jedes richtige Bild angekreuzt und kein falsches.",
         "partial": "Teilpunkte (mehrere richtige Bilder): Jedes richtige Kreuz bringt seinen Anteil, jedes falsche hebt eines auf."
+      },
+      "map_pin": {
+        "standard": "Die Punkte sinken mit der Entfernung: volle Punktzahl am Ziel, etwa ein Drittel bei 1500 km. Kein Tempobonus."
       }
     },
     "removeOptionConfirm": {
@@ -410,7 +417,9 @@
       "alone": "Nur Medium"
     },
     "revealDelayAutoValue": "auto ({{seconds}} s)",
-    "timingSummary": "{{time}} s"
+    "timingSummary": "{{time}} s",
+    "mapPinLegend": "Ziel",
+    "mapPinHelp": "Klicke auf die Karte, um den gesuchten Ort zu setzen."
   },
   "timeline": {
     "legend": "Zeitleiste",
@@ -708,7 +717,8 @@
     "numeric": "Die teilnehmende Person gibt eine Zahl ein; richtig, wenn sie innerhalb von ± Toleranz um den Zielwert liegt.",
     "ordering": "Die teilnehmende Person bringt die Antwortmöglichkeiten in die durch die Positionen (#) festgelegte Reihenfolge. Alles oder nichts.",
     "poll": "Nur Meinung: keine richtige Antwort, keine Punkte; die Verteilung wird bei der Auflösung gezeigt.",
-    "image_choice": "Die Antworten sind Bilder, 2 oder 4, jedes mit seiner Farbe und Form. Ein richtiges Bild oder mehrere, wenn eingestellt; gewertet wie eine Auswahl mit einer oder mehreren Antworten."
+    "image_choice": "Die Antworten sind Bilder, 2 oder 4, jedes mit seiner Farbe und Form. Ein richtiges Bild oder mehrere, wenn eingestellt; gewertet wie eine Auswahl mit einer oder mehreren Antworten.",
+    "map_pin": "Die Spieler setzen einen Pin auf eine Karte ohne Ortsnamen; die Punkte sinken mit der Entfernung zum Ziel."
   },
   "sessions": {
     "running_one": "{{count}} Raum spielt es gerade",

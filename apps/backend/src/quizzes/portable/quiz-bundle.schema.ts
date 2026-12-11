@@ -44,8 +44,9 @@ export const BUNDLE_FORMAT = 'quizdock/quiz';
  * Version 9: a question's picture or video may sit behind its text, or alone in its place
  * (`mediaPosition` `behind`, `alone`), and be framed and revealed (`mediaStyle`); a question's
  * hint (`hint`).
+ * Version 10: map pin questions (`map_pin`), their target as `mapLat`, `mapLon`.
  */
-export const BUNDLE_VERSION = 9;
+export const BUNDLE_VERSION = 10;
 
 /** Whether a slide item uses what version 5 brought: a video, a sound (#125). */
 function slideUsesMedia(it: SlideBundleItem): boolean {
@@ -58,6 +59,7 @@ function slideUsesMedia(it: SlideBundleItem): boolean {
  * that uses nothing newer.
  */
 export function bundleVersionOf(items: QuizBundle['items'], theme?: QuizBundle['theme']): number {
+  if (items.some((it) => it.kind === 'question' && it.type === 'map_pin')) return 10;
   if (
     items.some(
       (it) =>
@@ -237,6 +239,9 @@ export const questionBundleSchema = z.object({
   scoring: z.enum(['standard', 'closest', 'partial', 'lenient']).optional(),
   numericValue: z.number().optional(),
   numericTolerance: z.number().optional(),
+  /** map_pin: the target place, in degrees (version 10). */
+  mapLat: z.number().optional(),
+  mapLon: z.number().optional(),
   /** image_choice: several pictures may be right (version 6); absent = one. */
   multiSelect: z.boolean().optional(),
   options: z.array(optionBundleSchema).optional(),

@@ -63,6 +63,7 @@
   --question-ordering: oklch(0.55 0.17 345);
   --question-poll: oklch(0.55 0.17 220);
   --question-image-choice: oklch(0.55 0.17 20);
+  --question-map-pin: oklch(0.55 0.17 180);
   /* An answer's colour, as its author picked it: its identity on every screen. */
   --answer-red: oklch(57.7% 0.245 27.325);
   --answer-blue: oklch(54.6% 0.245 262.881);
@@ -136,6 +137,7 @@
   --question-ordering: oklch(0.72 0.14 345);
   --question-poll: oklch(0.72 0.14 220);
   --question-image-choice: oklch(0.72 0.14 20);
+  --question-map-pin: oklch(0.72 0.14 180);
 }
 
 /*

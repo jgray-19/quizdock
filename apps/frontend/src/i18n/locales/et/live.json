@@ -19,7 +19,8 @@
     "columnParticipant": "Osaleja",
     "types": {
       "text_input": "Tekst",
-      "numeric": "Numbriline"
+      "numeric": "Numbriline",
+      "map_pin": "Kaardinõel"
     },
     "columnReady": "Valmis",
     "participantReady": "Valmis",
@@ -50,5 +51,11 @@
     "unsupportedType": "Küsimuse tüüp pole toetatud.",
     "leave": "Lahku",
     "leaveConfirmTitle": "Kas lahkud ooteruumist?"
+  },
+  "rules": {
+    "map_pin": "Pane kaardile nõel — mida lähemal, seda rohkem punkte."
+  },
+  "reveal": {
+    "pinDistance": "Sinu nõel: {{km}} km kaugusel"
   }
 }
