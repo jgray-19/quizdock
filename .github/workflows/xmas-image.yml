@@ -1,0 +1,34 @@
+name: xmas image
+
+# Builds the app image, then the standalone image on top of it, and pushes it to GHCR.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  packages: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    env:
+      IMAGE: ghcr.io/${{ github.repository_owner }}/quizdock:xmas
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Log in to GHCR
+        run: echo "${{ secrets.GITHUB_TOKEN }}" | docker login ghcr.io -u "${{ github.actor }}" --password-stdin
+
+      # The classic builder keeps this image local, so the standalone FROM finds it.
+      - name: Build the app image
+        run: docker build --build-arg APP_VERSION=xmas -t fchaussin/quizdock:xmas -f Dockerfile .
+
+      - name: Build the standalone image
+        run: >
+          docker build --build-arg APP_IMAGE_TAG=xmas --build-arg APP_VERSION=xmas
+          -t "$IMAGE" -f Dockerfile.standalone .
+
+      - name: Push
+        run: docker push "$IMAGE"
